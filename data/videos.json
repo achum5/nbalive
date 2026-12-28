@@ -16,30 +16,148 @@
   "2026-12-12": "bs-jrOS0wls",
   "2026-12-11": "OeoQIJn6bl8"
  },
- "games": {
-  "2026-12-27:WASCLE": "6zIS7QzvWIk",
-  "2026-12-27:UTASAC": "rgHIX5XOlx8",
-  "2026-12-27:OKCHOU": "HZxiPq0oLX0",
-  "2026-12-27:MILORL": "NVrpLc-ofVU",
-  "2026-12-27:CHAMIA": "EATx4YY06K4",
-  "2026-12-27:BKNNYK": "Vb-1gsZCPd8",
-  "2026-12-26:MEMLAC": "IwC7gVRl1Zg",
-  "2026-12-26:DETCHI": "PAxT9EJV5UQ",
-  "2026-12-17:DALPHI": "cIuKr3mjvdw",
-  "2026-12-07:GSWNOP": "oLHYtRWG6XM",
-  "2026-12-06:LALOKC": "wSxeehGIQNQ",
-  "2026-11-27:LALSAS": "L_lhywuFSXs",
-  "2026-11-25:MIAPHI": "ZrlEGz6KlW0",
-  "2026-11-05:MIAGSW": "ufkeiEsJrx0",
-  "2026-10-30:LALGSW": "npXSZQsGdpw",
-  "2026-10-28:GSWMIN": "CnDNAnTuKz0",
-  "2026-10-22:CLEPHI": "2SHdd_RRsRw",
-  "2026-10-21:MINMIA": "pLXx9k6RYMY",
-  "2026-10-21:GSWLAL": "GU4e--bCuwQ",
-  "2026-10-20:PHINYK": "mF7pmQEkS_A",
-  "2026-10-05:NYKPHI": "XyZNAtpEWb8",
-  "2026-10-05:MINMIL": "zUy3T1QHHg8",
-  "2026-10-03:MIATOR": "y8js21UYKz4"
+ "chapters": {
+  "2026-12-26": {
+   "CHAATL": 0,
+   "DETCHI": 156,
+   "INDUTA": 314,
+   "NOPBKN": 460,
+   "PHXDAL": 611,
+   "PORWAS": 780,
+   "TORORL": 934,
+   "MEMLAC": 1079
+  },
+  "2026-12-25": {
+   "SASNYK": 0,
+   "MIABOS": 197,
+   "PHILAL": 366,
+   "OKCMIN": 563,
+   "DENGSW": 762
+  },
+  "2026-12-23": {
+   "PORBOS": 0,
+   "SASBKN": 202,
+   "UTANYK": 387,
+   "DALSAC": 555,
+   "GSWLAC": 722,
+   "OKCNOP": 927,
+   "MINMIL": 1097,
+   "CLEWAS": 1272,
+   "CHAORL": 1440,
+   "HOUPHI": 1606,
+   "DENLAL": 1773,
+   "CHIMIA": 1935,
+   "DETATL": 2105,
+   "TORMEM": 2290,
+   "INDPHX": 2450
+  },
+  "2026-12-22": {
+   "TORWAS": 0,
+   "DETOKC": 200,
+   "DALGSW": 381
+  },
+  "2026-12-21": {
+   "INDLAL": 0,
+   "PHXMIN": 139,
+   "CHIMIA": 279,
+   "NYKCLE": 412,
+   "PHICHA": 540,
+   "PORBKN": 666,
+   "MEMNOP": 787,
+   "MILSAS": 915,
+   "SACORL": 1045,
+   "DENLAC": 1159
+  },
+  "2026-12-20": {
+   "DETBOS": 0,
+   "HOUTOR": 152,
+   "OKCATL": 295,
+   "UTACLE": 427,
+   "SACMIA": 555,
+   "SASNOP": 687,
+   "GSWMIL": 817,
+   "PHXMEM": 948,
+   "WASBKN": 1080,
+   "INDLAC": 1210
+  },
+  "2026-12-19": {
+   "PORCHA": 0,
+   "CHIDAL": 193,
+   "LALDEN": 380,
+   "ORLATL": 551
+  },
+  "2026-12-18": {
+   "NYKWAS": 0,
+   "GSWTOR": 122,
+   "CLEDET": 232,
+   "OKCCHA": 341,
+   "ORLBKN": 450,
+   "UTABOS": 560,
+   "PHXMIL": 667,
+   "LACMIA": 775,
+   "CHISAS": 883,
+   "LALMIN": 994,
+   "SACNOP": 1115,
+   "HOUMEM": 1227
+  },
+  "2026-12-17": {
+   "DALPHI": 0,
+   "PORIND": 190,
+   "ATLDEN": 374
+  },
+  "2026-12-16": {
+   "WASBOS": 0,
+   "NYKNOP": 127,
+   "MIAMEM": 232,
+   "UTACHI": 338,
+   "SASTOR": 439,
+   "SACOKC": 549,
+   "PHXDET": 634,
+   "LACCHA": 739,
+   "GSWIND": 835,
+   "DALBKN": 937,
+   "CLEORL": 1040,
+   "MILHOU": 1139,
+   "LALMIN": 1240
+  },
+  "2026-12-15": {
+   "SASCLE": 0,
+   "DENPOR": 210
+  },
+  "2026-12-14": {
+   "BKNDET": 0,
+   "GSWMEM": 129,
+   "NYKHOU": 256,
+   "MIACHI": 378,
+   "MINUTA": 505,
+   "NOPLAL": 632,
+   "MILDAL": 751,
+   "TORCHA": 872,
+   "WASBOS": 992,
+   "PHIORL": 1098,
+   "ATLPHX": 1196
+  },
+  "2026-12-13": {
+   "LACSAS": 0,
+   "HOUCHI": 187,
+   "TOROKC": 365,
+   "BOSBKN": 640,
+   "NOPSAC": 726,
+   "DETIND": 903
+  },
+  "2026-12-12": {
+   "NYKMIA": 0,
+   "GSWCLE": 155,
+   "CHAWAS": 306,
+   "ORLPHI": 467,
+   "ATLPOR": 612,
+   "DENUTA": 767,
+   "MINPHX": 920,
+   "MILMEM": 1070
+  },
+  "2026-12-11": {
+   "SASBOS": 0
+  }
  },
  "plays": {
   "2026-12-26": "t7gK2ZXr5vw",
@@ -57,5 +175,9 @@
   "2026-12-13": "Z0DC-7JHdFQ",
   "2026-12-11": "_szZNk4WvKY",
   "2026-12-10": "UnpshVFq9UE"
+ },
+ "endings": {
+  "2026-12-27:UTASAC": "JQiiSg4b0is",
+  "2026-12-26:PHXDAL": "8GIkqxmwhqw"
  }
 }
