@@ -15,10 +15,10 @@ const mem=new Map();
 async function get(u,ttl=0){const h=mem.get(u);if(h&&Date.now()-h.t<ttl)return h.d;
  const ac=new AbortController(),k=setTimeout(()=>ac.abort(),15e3);
  try{const r=await fetch(u,{signal:ac.signal});if(!r.ok)throw Error(r.status);const d=await r.json();mem.set(u,{t:Date.now(),d});return d}finally{clearTimeout(k)}}
-let ids={},vids={recaps:{},games:{},plays:{}};
+const V0={recaps:{},chapters:{},plays:{},endings:{}};let ids={},vids=V0,reps={};
 const guides={};
 const own=async(p,ttl)=>{try{return await get(RAW+p,ttl)}catch{return get(p,ttl)}};
-const loadOwn=()=>Promise.allSettled([get('games.json',864e5).then(d=>ids=d),own('data/videos.json',12e4).then(d=>vids={recaps:{},games:{},plays:{},...d})]);
+const loadOwn=()=>Promise.allSettled([get('games.json',864e5).then(d=>ids=d),own('data/videos.json',12e4).then(d=>vids={...V0,...d}),own('data/replays.json',12e4).then(d=>reps=d)]);
 const loadGuide=async d=>{if(guides[d]&&Date.now()-guides[d].t<3e5)return guides[d].d;let g=null;try{g=await own(`data/guide/${d}.json`,3e5)}catch{}guides[d]={t:Date.now(),d:g};return g};
 
 // ---- dates. An NBA day runs until 6 AM Eastern.
@@ -34,27 +34,29 @@ const where=g=>g.tv.length?g.tv.join(', '):out(g)?'Blacked out':'League Pass',vs
 const clock=g=>g.off?g.detail:g.state==='pre'?tip(g):g.state==='post'?(hide?'Final':g.detail):g.detail;
 const nba=g=>{const d=et(g.date),far=x=>Math.abs(Date.parse(x[0])-Date.parse(d)),h=[...(ids[g.away.code+g.home.code]||[])].sort((a,b)=>far(a)-far(b))[0];return h&&far(h)<60*864e5?`https://www.nba.com/game/${g.away.code}-vs-${g.home.code}-${h[1]}`.toLowerCase():''};
 const watch=g=>{const u=nba(g);return u?u+(g.state==='post'?'?watchFullGame':g.tv.length?'':'?watchLive'):`https://www.nba.com/games?date=${et(g.date)}`};
-const yt=g=>vids.games[`${et(g.date)}:${g.away.code}${g.home.code}`],title=g=>`${g.away.name.toUpperCase()} at ${g.home.name.toUpperCase()} | FULL GAME HIGHLIGHTS | ${long(et(g.date))}`;
-const search=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent('NBA '+q),ytl=g=>yt(g)?`https://www.youtube.com/watch?v=${esc(yt(g))}`:search(title(g));
+const key=g=>g.away.code+g.home.code,part=g=>{const d=et(g.date),t=vids.chapters[d]?.[key(g)];return vids.recaps[d]&&t!=null?{id:vids.recaps[d],t}:null},finish=g=>vids.endings[et(g.date)+':'+key(g)]||vids.endings[et(g.date)+':'+g.home.code+g.away.code];
+const search=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q),ytq=g=>search(`${g.away.name} ${g.home.name} highlights ${long(et(g.date))}`),ytv=(id,t)=>`https://www.youtube.com/watch?v=${esc(id)}${t?`&t=${+t}s`:''}`;
 const ext=(h,t,c='')=>`<a class="${c}" href="${h}" target="_blank" rel="noopener">${t}</a>`;
 const past={};
 const trend=g=>{const h=past[g.id]||[],o=h.find(p=>Date.now()-p.t<=3e5);if(g.state!=='in'||!o||Date.now()-o.t<5e4)return'';const d=g.x-o.x;return d>=6?'Heating up':d<=-6?'Cooling off':''};
 const note=(gd,g)=>gd?.games?.find(x=>x.away===g.away.code&&x.home===g.home.code);
-function rateAll(d,gd){return(d.events||[]).map(Excite.read).map(g=>{const h=past[g.id]??=[];Object.assign(g,Excite.rate(g,h.map(p=>p.m)));const n=note(gd,g);if(g.state==='pre'&&n&&+n.score)g.x=Math.round(+n.score);
+// Finished games use the score worked out from the last five minutes, when it's ready.
+const regrade=g=>{const r=g.state==='post'&&reps[g.id];if(r){g.x=r[0];if(r[1]!=null&&r[1]<=3&&!g.why.some(k=>k.m))g.why.unshift({t:r[1]?`${r[1]}-point game in the last minute`:'Tied in the last minute',s:1,m:1})}return g};
+function rateAll(d,gd){return(d.events||[]).map(Excite.read).map(g=>{const h=past[g.id]??=[];Object.assign(g,Excite.rate(g,h.map(p=>p.m)));const n=note(gd,g);if(g.state==='pre'&&n&&+n.score)g.x=Math.round(+n.score);regrade(g);
  if(g.state==='in'){h.push({t:Date.now(),x:g.x,m:g.home.score-g.away.score});if(h.length>900)h.shift()}return g})}
 const seen=(g,k)=>!hide||!k.s;
 function card(g,gd){const lead=g.home.score-g.away.score,show=g.state!=='pre'&&!hide,n=note(gd,g);
  const r=(t,l)=>`<div class="r ${g.state==='pre'?'':'has'} ${show&&g.state==='post'&&l<0?'lose':''}">${logo(t.code)}<span><b>${esc(t.name)}</b>${fav.includes(t.code)?' <span aria-label="favorite">★</span>':''} <small>${esc(t.rec)}</small></span>${show?`<i>${t.score}</i>`:''}</div>`;
  const w=g.why.filter(k=>seen(g,k)).map(k=>`<span>${esc(k.t)}</span>`).join(''),tr=trend(g),first=g.state==='pre'&&n?.why?.[0]?`<span>${esc(n.why[0])}</span>`:'';
  const label=g.state==='pre'?'':`<em>${Excite.word(g.x,g.state==='post')}</em>`;
- const acts=g.off?'':g.state==='post'?ext(ytl(g),'Highlights')+(nba(g)?ext(nba(g)+'?watchRecap=true','Quick recap'):'')+ext(watch(g),'Full game'):'';
+ const acts=g.off?'':g.state==='post'?(part(g)?ext(ytv(part(g).id,part(g).t),'YouTube recap'):ext(ytq(g),'YouTube'))+(nba(g)?ext(nba(g)+'?watchRecap=true','NBA.com recap'):'')+ext(watch(g),'Full game'):'';
  return `<div class="g ${out(g)&&g.state!=='post'?'dim':''}"><div class="x l${g.off?0:lvl(g.x)}">${g.off?'–':g.x}<small>${g.state==='pre'?'preview':g.state==='post'?'replay':'live'}</small></div><a class="tm" href="#game-${esc(g.id)}" aria-label="${esc(vs(g))} details">${r(g.away,-lead)}${r(g.home,lead)}</a><div class="st"><b>${esc(clock(g))}</b>${g.state==='post'||g.off?'':ext(watch(g),esc(where(g)),'w')}</div>${label||w||tr||first?`<div class="why">${label}${tr?`<em>${tr}</em>`:''}${w}${first}</div>`:''}${acts?`<div class="acts">${acts}</div>`:''}</div>`}
 const side=(t,s,sub)=>`<div class="side" style="--c:${T[t.code]?.[2]||'#444'}">${logo(t.code)}<div class="who"><b>${esc(t.name)}</b>${s?`<i>${t.score}</i>`:`<small>${esc(sub??t.rec)}</small>`}</div></div>`;
 const hero=g=>`<div class="court">${side(g.away,!hide)}${side(g.home,!hide)}<div class="ring ${g.x>=80?'now':''}"><b>${g.x}</b><span>${esc(clock(g))}</span></div></div><div class="under"><div class="in"><b>${Excite.word(g.x)}</b>${g.why.filter(k=>seen(g,k)).map(k=>`<span>${esc(k.t)}</span>`).join('')}${trend(g)?`<span>${trend(g)}</span>`:''}${ext(watch(g),g.tv.length?'Watch on '+esc(where(g)):'Watch on League Pass','btn')}</div></div>`;
-const frame=(id,t)=>`<div class="vid"><iframe src="https://www.youtube.com/embed/${esc(id)}?rel=0&playsinline=1" title="${esc(t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`;
+const frame=(id,t,at)=>`<div class="vid"><iframe src="https://www.youtube.com/embed/${esc(id)}?rel=0&playsinline=1${at?`&start=${+at}`:''}" title="${esc(t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`;
 const slug=d=>say(d,{month:'long'}).toLowerCase()+'-'+(+d.slice(8))+'-'+d.slice(0,4);
 function recap(d,head){const v=vids.recaps[d],p=vids.plays[d];
- return `<h2>${head}</h2>${v?frame(v,"NBA's Nightly Recap, "+long(d)):`<p class="soft">The NBA hasn't posted this recap yet, or it isn't linked here. It usually goes up overnight, after the last game.</p>`}<div class="row" style="margin-top:10px">${ext(v?`https://www.youtube.com/watch?v=${esc(v)}`:search(`NBA's Nightly Recap | ${long(d)}`),v?'Open in YouTube':'Find it on YouTube','pill')}${ext(`https://www.nba.com/watch/video/nba-nightly-recap-${slug(d)}`,'NBA.com version','pill')}${p?ext(`https://www.youtube.com/watch?v=${esc(p)}`,'Top plays','pill'):''}</div>`}
+ return `<h2>${head}</h2>${v?frame(v,"NBA's Nightly Recap, "+long(d)):`<p class="soft">The NBA hasn't posted this recap yet, or it isn't linked here. It usually goes up overnight, after the last game.</p>`}<div class="row" style="margin-top:10px">${ext(v?`https://www.youtube.com/watch?v=${esc(v)}`:search(`NBA's Nightly Recap ${long(d)}`),v?'Open in YouTube':'Find it on YouTube','pill')}${ext(`https://www.nba.com/watch/video/nba-nightly-recap-${slug(d)}`,'NBA.com version','pill')}${p?ext(`https://www.youtube.com/watch?v=${esc(p)}`,'Top plays','pill'):''}</div>`}
 
 // ---- router. Each view returns a stop function; run guards stale async work.
 let run=0,timer=0;
@@ -93,8 +95,8 @@ async function dayView(day){
   document.title=top?`${top.x} ${top.away.code} at ${top.home.code}`:'NBA home';stamp()}
  async function pull(){try{const d=await get(`${E}${N}scoreboard?dates=${day.replaceAll('-','')}&limit=50`);if(me!==run)return;games=rateAll(d,gd);good=Date.now();bad=false}catch{if(me!==run)return;bad=true}
   draw();again(pull,bad||games.some(g=>g.state==='in')?15e3:9e4,me)}
- resume=()=>{if(isToday&&today()!==now)return route();loadOwn().then(draw);pull()};
- loadOwn().then(draw);loadGuide(day).then(g=>{gd=g;if(games.length)for(const x of games){const n=note(gd,x);if(x.state==='pre'&&n&&+n.score)x.x=Math.round(+n.score)}draw()});pull();
+ resume=()=>{if(isToday&&today()!==now)return route();loadOwn().then(()=>{games.forEach(regrade);draw()});pull()};
+ loadOwn().then(()=>{games.forEach(regrade);draw()});loadGuide(day).then(g=>{gd=g;if(games.length)for(const x of games){const n=note(gd,x);if(x.state==='pre'&&n&&+n.score)x.x=Math.round(+n.score)}draw()});pull();
  const iv=setInterval(()=>me===run?stamp():clearInterval(iv),5e3)}
 
 // ---- one game
@@ -110,7 +112,8 @@ async function gameView(id){
   const x=pre&&n?.score?Math.round(+n.score):G.x;
   $('gh').innerHTML=`<div class="court">${side(G.away,vis&&!pre)}${side(G.home,vis&&!pre)}<div class="ring"><b>${x}</b><span>${esc(hide&&!open&&post?'Final':clock(G))}</span></div></div><div class="under"><div class="in"><b>${pre?'Preview score':Excite.word(x,post)}</b>${G.why.filter(k=>open||!k.s).map(k=>`<span>${esc(k.t)}</span>`).join('')}${ext(watch(G),post?'Full game on League Pass':G.tv.length?'Watch on '+esc(where(G)):'Watch on League Pass','btn')}</div></div>${vis?'':`<div class="in" style="margin-top:12px"><button class="pill" id="rev">Show the score and stats</button></div>`}`;
   if($('rev'))$('rev').onclick=()=>{open=true;draw()};
-  const id2=yt(G),k=post?`${id2||''}|${G.state}`:'';if(k!==vkey){vkey=k;$('gv').innerHTML=post?`${id2?`<h2>Highlights</h2>${frame(id2,title(G))}`:''}<div class="row" style="margin-top:12px">${id2?'':ext(ytl(G),'Find highlights on YouTube','pill')}${nba(G)?ext(nba(G)+'?watchRecap=true','NBA.com quick recap','pill'):''}</div>`:''}
+  const pt=part(G),fi=finish(G),k=post?`${pt?.id}|${pt?.t}|${fi}`:'';if(k!==vkey){vkey=k;const clips=(S.videos||[]).filter(v=>url(v.links?.web?.href)).slice(0,6);
+   $('gv').innerHTML=post?`${pt?`<h2>This game in the nightly recap</h2>${frame(pt.id,vs(G)+' recap',pt.t)}`:''}${fi?`<h2>The finish</h2>${frame(fi,vs(G)+' ending')}`:''}<div class="row" style="margin-top:12px">${nba(G)?ext(nba(G)+'?watchRecap=true','NBA.com recap','pill'):''}${ext(ytq(G),'More on YouTube','pill')}</div>${clips.length?`<h2>ESPN clips</h2>${clips.map(v=>`<a class="item" href="${url(v.links.web.href)}" target="_blank" rel="noopener"><b>${hide&&!open?'Clip':esc(v.headline)}</b><span>${Math.floor((v.duration||0)/60)}:${String((v.duration||0)%60).padStart(2,'0')}</span></a>`).join('')}`:''}`:''}
   const has=(S.boxscore?.players||[]).some(p=>p.statistics?.[0]?.athletes?.length);
   $('gt').innerHTML=vis&&has?`<div class="chips">${[['overview','Overview'],['box','Box score'],['plays','Play by play'],['shots','Shots']].map(([a,b])=>`<button class="pill" data-s="${a}" aria-pressed="${sub===a}">${b}</button>`).join('')}</div>`:'';
   $('gt').onclick=e=>{const s=e.target.dataset?.s;if(s){sub=s;draw()}};
@@ -127,7 +130,7 @@ async function gameView(id){
    h+=chart()+top();const a=tot(G.away.code),b=tot(G.home.code),ps=(t,o)=>t.fg[1]-t.or+t.to+.44*t.ft[1],pos=(ps(a)+ps(b))/2||1,pc=(x,y)=>y?100*x/y:0,f1=x=>x.toFixed(1);
    const F=[['Points per 100 possessions',100*G.away.score/pos,100*G.home.score/pos,f1],['Effective FG%',pc(a.fg[0]+.5*a.th[0],a.fg[1]),pc(b.fg[0]+.5*b.th[0],b.fg[1]),f1],['Turnover %',pc(a.to,ps(a)),pc(b.to,ps(b)),f1,1],['Offensive rebound %',pc(a.or,a.or+b.dr),pc(b.or,b.or+a.dr),f1],['Free throws per 100 shots',pc(a.ft[0],a.fg[1]),pc(b.ft[0],b.fg[1]),f1],['3-pointers made',a.th[0],b.th[0]],['Rebounds',a.reb,b.reb],['Assists',a.ast,b.ast],['Steals and blocks',a.stl+a.blk,b.stl+b.blk],['Points in the paint',a.pip,b.pip],['Fast break points',a.fb,b.fb],['Biggest lead',a.ll,b.ll]];
    h+=`<h2>Team stats</h2><div class="box"><div class="cmp" style="border:0"><b>${G.away.code}</b><span class="soft small">Pace: about ${Math.round(pos*48/Math.max(48,48+5*(G.home.q.length-4))*(G.state==='in'?48/Math.max(1,gone()):1))} possessions per 48</span><b>${G.home.code}</b></div>${F.map(([t,p,q,f,low])=>`<div class="cmp" style="--a2:${T[G.away.code]?.[2]};--b2:${T[G.home.code]?.[2]};--w:${p+q?100*p/(p+q):50}%"><b class="${(low?p<q:p>q)?'win':''}">${f?f(p):p}</b><span>${t}</span><b class="${(low?q<p:q>p)?'win':''}">${f?f(q):q}</b><i></i></div>`).join('')}</div>`}
-  const ss=S.seasonseries?.[0]?.summary;return h+(ss&&(open||G.state==='pre')?`<p class="soft" style="margin-top:14px">Season series: ${esc(ss)}</p>`:'')+(G.state==='post'?'':inj())+(G.link?`<p style="margin-top:16px">${ext(url(G.link),'Open on ESPN','pill')}</p>`:'')}
+  const ss=S.seasonseries?.[0]?.summary;return h+(ss&&(open||G.state==='pre')?`<p class="soft" style="margin-top:14px">Season series: ${esc(ss.replace(/\b(UTAH|GS|SA|NO|NY|WSH)\b/,k=>ALT[k]))}</p>`:'')+(G.state==='post'?'':inj())+(G.link?`<p style="margin-top:16px">${ext(url(G.link),'Open on ESPN','pill')}</p>`:'')}
  const gone=()=>G.period>4?48+(G.period-4)*5-G.clock/60:Math.max(1,G.period*12-G.clock/60);
  function line(pts,max,mid,lab){const w=600,h=150,X=t=>w*t/max,Y=v=>h-h*v;const d=pts.map(([t,v],i)=>`${i?'L':'M'}${X(t).toFixed(1)} ${Y(v).toFixed(1)}`).join('');return `<svg class="chart" viewBox="0 -14 600 186" preserveAspectRatio="none" role="img" aria-label="${lab}"><path d="M0 ${Y(mid)}H600" stroke="var(--line)" stroke-width="2"/>${[12,24,36,48].filter(q=>q<max).map(q=>`<path d="M${X(q)} 0V${h}" stroke="var(--line)"/>`).join('')}<path d="${d}" fill="none" stroke="var(--hot)" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`}
  function chart(){const P=S.plays||[],wp=S.winprobability||[];if(P.length<10)return'';const max=Math.max(48,...P.map(elapsed)),at=new Map(P.map(p=>[String(p.id),elapsed(p)]));let o='';
@@ -144,9 +147,9 @@ async function gameView(id){
  function shots(){const h=[G.away,G.home][bt],tid=(S.boxscore?.teams||[]).find(t=>code(t.team.abbreviation)===h.code)?.team.id,l=(S.plays||[]).filter(p=>p.shootingPlay&&p.team?.id===tid&&Math.abs(p.coordinate?.x)<=60&&Math.abs(p.coordinate?.y)<=60&&!/free throw/i.test(p.type?.text+p.text)),D=p=>Math.hypot(p.coordinate.x-25,p.coordinate.y),three=p=>p.pointsAttempted===3||p.scoreValue===3||/three/i.test(p.text);
   const z=[['At the rim',p=>!three(p)&&D(p)<=4],['Other twos',p=>!three(p)&&D(p)>4],['Threes',three]].map(([n,f])=>{const a=l.filter(f),m=a.filter(p=>p.scoringPlay).length;return[n,m,a.length]});
   return `<div class="row" style="margin:12px 0">${[G.away,G.home].map((x,i)=>`<button class="pill" data-bt="${i||'0'}" aria-pressed="${bt===i}">${esc(x.name)}</button>`).join('')}</div><div class="box"><svg class="shot" viewBox="-1 -1 52 42" role="img" aria-label="${esc(h.name)} shot chart"><g fill="none" stroke="var(--line)" stroke-width=".35"><path d="M0 0H50V40H0Z"/><path d="M17 0V19H33V0"/><circle cx="25" cy="19" r="6"/><path d="M3 0V14.200A23.750 23.750 0 0 0 47 14.200V0"/><circle cx="25" cy="5.250" r=".9"/><path d="M22 4H28"/></g>${l.map(p=>{const x=p.coordinate.x,y=p.coordinate.y+5.25,t=`<title>${esc(p.text)}</title>`;return p.scoringPlay?`<circle cx="${+x}" cy="${+y}" r=".75" fill="var(--hot)">${t}</circle>`:`<path d="M${x-.55} ${y-.55}l1.100 1.100m0-1.100l-1.100 1.100" stroke="var(--soft)" stroke-width=".28">${t}</path>`}).join('')}</svg><p class="small soft" style="text-align:center">Filled dots went in. Crosses missed.</p></div><div class="scroll" style="margin-top:12px"><table><tr><th>${esc(h.name)}</th><th>Made</th><th>Shots</th><th>%</th></tr>${z.map(([n,m,a])=>`<tr><td>${n}</td><td>${m}</td><td>${a}</td><td>${a?Math.round(100*m/a):'–'}</td></tr>`).join('')}</table></div>`}
- async function pull(){try{const d=await get(`${E}${N}summary?event=${encodeURIComponent(id)}`);if(me!==run)return;S=d;G=build();Object.assign(G,Excite.rate(G,(past[id]||[]).map(p=>p.m)));loadGuide(et(G.date)).then(g=>{gd=g;draw()});draw()}catch(e){if(me!==run)return;if(!S)fail($('gh'),'this game');console.error(e)}
+ async function pull(){try{const d=await get(`${E}${N}summary?event=${encodeURIComponent(id)}`);if(me!==run)return;S=d;G=build();Object.assign(G,Excite.rate(G,(past[id]||[]).map(p=>p.m)));regrade(G);loadGuide(et(G.date)).then(g=>{gd=g;draw()});draw()}catch(e){if(me!==run)return;if(!S)fail($('gh'),'this game');console.error(e)}
   if(!G||G.state!=='post')again(pull,G?.state==='in'?25e3:12e4,me)}
- resume=pull;loadOwn().then(draw);pull()}
+ resume=pull;loadOwn().then(()=>{if(G)regrade(G);draw()});pull()}
 
 // ---- standings
 let conf='East';
@@ -165,7 +168,7 @@ async function statsView(){const me=++run;resume=null;const yr=+today().slice(0,
  const val=(cats,row,c,n)=>{const i=cats.findIndex(k=>k.name===c),j=cats[i]?.names?.indexOf(n);return row.categories?.[i]?.values?.[j]};
  async function draw(){for(const b of $('m').children)b.setAttribute('aria-pressed',b.dataset.m===mode);const T0=$('t');
   try{if(mode==='players'){$('c').innerHTML=CAT.map((c,i)=>`<button class="pill" data-i="${i}" aria-pressed="${i===cat}">${c[0]}</button>`).join('');const at=cat,[c,n]=CAT[cat][1].split('.'),d=await get(`${W}statistics/byathlete?limit=30&sort=${CAT[cat][1]}:desc&season=${yr}&seasontype=2&isqualified=true`,6e5);if(me!==run||at!==cat||mode!=='players')return;
-    const f=(x,p=1)=>x==null?'–':(+x).toFixed(p),X=[['PTS','offensive','avgPoints'],['REB','general','avgRebounds'],['AST','offensive','avgAssists'],['STL','defensive','avgSteals'],['BLK','defensive','avgBlocks']],whole=/Double/.test(n);
+    const f=(x,p=1)=>x==null?'–':(+x).toFixed(p),X=[['PTS','offensive','avgPoints'],['REB','general','avgRebounds'],['AST','offensive','avgAssists'],['STL','defensive','avgSteals'],['BLK','defensive','avgBlocks']],whole=/Double/.test(n);if(cat<5)X.splice(cat,1);
     T0.className='';T0.innerHTML=`<div class="scroll"><table><tr><th>Player</th><th>${CAT[cat][0]}</th><th>GP</th>${X.map(x=>`<th>${x[0]}</th>`).join('')}</tr>${(d.athletes||[]).map((r,i)=>{const a=r.athlete,k=code(a.teamShortName);return`<tr class="${fav.includes(k)?'me':''}"><td>${i+1}. ${logo(k)}${ext(`https://www.espn.com/nba/player/_/id/${esc(a.id)}`,esc(a.shortName))}</td><td><b>${f(val(d.categories,r,c,n),whole?0:1)}</b></td><td>${f(val(d.categories,r,'general','gamesPlayed'),0)}</td>${X.map(x=>`<td>${f(val(d.categories,r,x[1],x[2]))}</td>`).join('')}</tr>`}).join('')}</table></div>`}
    else{const d=await get(E+'v2/sports/basketball/nba/standings?level=3',12e4),b=await get(`${W}statistics/byteam?season=${yr}&seasontype=2&limit=30`,6e5).catch(()=>null);if(me!==run||mode!=='teams')return;
     const l=d.children.flatMap(c=>c.children.flatMap(v=>v.standings.entries)).map(e=>{const s=Object.fromEntries(e.stats.map(s=>[s.type,s.value])),k=code(e.team.abbreviation),r=b?.teams?.find(t=>code(t.team?.abbreviation)===k),g=(c,n)=>r?val(b.categories,r,c,n):null;return{k,pts:s.avgpointsfor,opp:s.avgpointsagainst,diff:s.differential,reb:g('general','avgRebounds'),ast:g('offensive','avgAssists'),fg:g('offensive','fieldGoalPct'),tp:g('offensive','threePointFieldGoalPct'),tm:g('offensive','avgThreePointFieldGoalsMade'),to:g('offensive','avgTurnovers')}});
