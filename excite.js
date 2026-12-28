@@ -4,6 +4,7 @@
   // Chance-style curve: 1 when z is 0, near 0 when z is large.
   const tail = z => { const t = 1 / (1 + .2316419 * z), d = .3989423 * Math.exp(-z * z / 2); return clamp(2 * d * t * (.3193815 + t * (-.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))), 0, 1); };
   const CODE = { GS: 'GSW', SA: 'SAS', NO: 'NOP', NY: 'NYK', UTAH: 'UTA', WSH: 'WAS', PHO: 'PHX', BRK: 'BKN' };
+  const secs = s => { const p = String(s || '0').split(':').map(Number); return (p.length > 1 ? p[0] * 60 + p[1] : p[0]) || 0; };
   const pct = r => { const m = /^(\d+)-(\d+)/.exec(r || ''); return m && +m[1] + +m[2] > 0 ? +m[1] / (+m[1] + +m[2]) : .5; };
 
   // Boil one ESPN event down to what the page needs.
@@ -19,7 +20,7 @@
     const od = (c.odds || [])[0] || {}, sp = /(-?\d+(\.\d+)?)\s*$/.exec(od.details || '');
     const tv = (c.broadcasts || []).filter(b => b.market === 'national').flatMap(b => b.names || []).filter(n => !/NBA TV|League Pass/i.test(n));
     const link = ((e.links || []).find(l => /^https:\/\//.test(l.href || '')) || {}).href || '';
-    return { id: String(e.id), date: e.date, state: ty.state || 'pre', off: /POSTPONED|CANCEL/i.test(ty.name || ''), detail: ty.shortDetail || '', period: +st.period || 0, clock: +st.clock || 0,
+    return { id: String(e.id), date: e.date, state: ty.state || 'pre', off: /POSTPONED|CANCEL/i.test(ty.name || ''), detail: ty.shortDetail || '', period: +st.period || 0, clock: st.clock ?? secs(st.displayClock),
       away: side('away'), home: side('home'), spread: typeof od.spread === 'number' ? Math.abs(od.spread) : /^(even|pk)/i.test(od.details || '') ? 0 : sp ? Math.abs(+sp[1]) : null, tv, link };
   }
 

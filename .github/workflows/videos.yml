@@ -1,0 +1,26 @@
+name: Find NBA videos
+on:
+  schedule:
+    - cron: '7,22,37,52 0-10 * * *'
+    - cron: '22 11-23 * * *'
+  workflow_dispatch:
+  push:
+    paths: ['tools/videos.mjs', '.github/workflows/videos.yml']
+permissions:
+  contents: write
+concurrency: videos
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node tools/videos.mjs
+      - name: Save what's new
+        run: |
+          git diff --quiet -- data/videos.json && exit 0
+          git config user.name "nbalive bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "New NBA videos" data/videos.json
+          git pull --rebase -q origin main
+          git push

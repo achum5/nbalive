@@ -1,1 +1,29 @@
-{"name": "NBA excitement scores", "short_name": "NBA live", "start_url": "./", "display": "standalone", "background_color": "#151216", "theme_color": "#151216", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}
+{
+ "id": "./",
+ "name": "NBA home",
+ "short_name": "NBA home",
+ "description": "Live scores ranked by excitement, nightly recaps, box scores, standings and news.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#151216",
+ "theme_color": "#151216",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

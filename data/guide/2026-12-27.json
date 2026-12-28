@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-27",
+  "countLabel": "4 late games",
+  "headline": "Grizzlies at Lakers is the one to watch",
+  "summary": "Two top-four teams in the West, a tight spread, and Luka Doncic doubtful.",
+  "games": [
+    {
+      "score": 84, "matchup": 44, "watchability": 40,
+      "away": "MEM", "awayRecord": "22-11", "awayStar": {"n": "Cameron Boozer"},
+      "home": "LAL", "homeRecord": "23-8", "homeStar": {"n": "Austin Reaves", "no": "15"},
+      "time": "9:00 PM", "tv": "League Pass, NBA TV. Backup: your Grizzlies stream",
+      "blackout": false, "started": false,
+      "why": [
+        "Memphis has won three straight. The Lakers have lost two in a row.",
+        "The Lakers are favored by only 2.5, and they won the first meeting 103-95.",
+        "Memphis is on the second night of a back-to-back."
+      ],
+      "players": [
+        {"name": "Luka Doncic", "team": "LAL", "no": "77", "status": "Doubtful", "detail": "quad"},
+        {"name": "Cameron Boozer", "team": "MEM", "status": "Back", "detail": "ankle, limited minutes"},
+        {"name": "Ty Jerome", "team": "MEM", "status": "Out", "detail": "hamstring"},
+        {"name": "GG Jackson", "team": "MEM", "status": "Out", "detail": "foot"}
+      ],
+      "watchFor": "Austin Reaves running the show. He has averaged 29.3 points in the games Doncic missed. For Memphis, Cedric Coward has hit 18 of his last 37 threes."
+    },
+    {
+      "score": 62, "matchup": 36, "watchability": 26,
+      "away": "MIN", "awayRecord": "21-11",
+      "home": "GSW", "homeRecord": "15-16",
+      "time": "8:30 PM", "tv": "League Pass",
+      "blackout": false, "started": false,
+      "why": [
+        "Close to a coin flip, even with Minnesota 5.5 games better in the standings.",
+        "Both teams are banged up and trying to get out of a slump."
+      ],
+      "players": [
+        {"name": "Stephen Curry", "team": "GSW", "no": "30", "status": "Probable", "detail": "elbow"},
+        {"name": "Anthony Edwards", "team": "MIN", "no": "5", "status": "Out", "detail": "knee"},
+        {"name": "Donte DiVincenzo", "team": "MIN", "status": "Out", "detail": "Achilles"},
+        {"name": "Jimmy Butler", "team": "GSW", "status": "Out", "detail": "knee"},
+        {"name": "Kristaps Porzingis", "team": "GSW", "status": "Out", "detail": "not with team"}
+      ],
+      "watchFor": "Curry against a very thin Minnesota backcourt. Edwards is targeting a return in mid-to-late January."
+    },
+    {
+      "score": 38, "matchup": 17, "watchability": 21,
+      "away": "IND", "awayRecord": "14-17",
+      "home": "DEN", "homeRecord": "17-12",
+      "time": "8:00 PM", "tv": "League Pass outside the Pacers' area",
+      "blackout": true, "started": false,
+      "why": ["Mostly a Nikola Jokic watch. Indiana is missing Haliburton and Siakam."],
+      "players": [
+        {"name": "Tyrese Haliburton", "team": "IND", "no": "0", "status": "Out", "detail": "hamstring"},
+        {"name": "Pascal Siakam", "team": "IND", "no": "43", "status": "Out", "detail": "personal"},
+        {"name": "DeMar DeRozan", "team": "DEN", "status": "Out", "detail": "personal"}
+      ]
+    },
+    {
+      "score": 30, "matchup": 13, "watchability": 17,
+      "away": "PHI", "awayRecord": "20-11",
+      "home": "LAC", "homeRecord": "6-24",
+      "time": "9:00 PM", "tv": "League Pass",
+      "blackout": false, "started": false,
+      "why": ["The Clippers lost by 22 at home last night and are near the bottom of the West."],
+      "players": [
+        {"name": "Joel Embiid", "team": "PHI", "no": "21", "status": "Doubtful", "detail": "ankle"}
+      ]
+    }
+  ],
+  "plan": [
+    {"time": "8:30 PM", "what": "Start with Timberwolves at Warriors."},
+    {"time": "9:00 PM", "what": "Switch to Grizzlies at Lakers and stay there."},
+    {"time": "Halftime", "what": "Check back on Curry if that one is still close."}
+  ],
+  "injuryNote": "Injury statuses are from this afternoon's reports. Memphis had not filed its official report in the version used. Still undecided: Luka Doncic, Joel Embiid and Stephen Curry.",
+  "sources": [
+    {"title": "Injury report (TalkBasket)", "url": "https://www.talkbasket.net/236580-nba-injury-report-wembanyama-sga-listed-on-sunday-december-27"},
+    {"title": "Grizzlies at Lakers (Covers)", "url": "https://www.covers.com/nba/grizzlies-vs-lakers-prediction-picks-dec-27-2026"},
+    {"title": "Timberwolves at Warriors (Predictem)", "url": "https://www.predictem.com/nba/timberwolves-at-warriors-nba-picks-and-prediction-dec-27/"},
+    {"title": "TV schedule (Sports Media Watch)", "url": "https://www.sportsmediawatch.com/tv-schedules/nba-tv-schedule/"}
+  ]
+}
