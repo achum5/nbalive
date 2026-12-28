@@ -2,7 +2,8 @@
 // Uses YouTube's public playlist feeds, which list the 15 newest videos each. Run by .github/workflows/videos.yml.
 import { readFile, writeFile } from 'node:fs/promises';
 const NAMES = { HAWKS: 'ATL', CELTICS: 'BOS', NETS: 'BKN', HORNETS: 'CHA', BULLS: 'CHI', CAVALIERS: 'CLE', CAVS: 'CLE', MAVERICKS: 'DAL', MAVS: 'DAL', NUGGETS: 'DEN', PISTONS: 'DET', WARRIORS: 'GSW', ROCKETS: 'HOU', PACERS: 'IND', CLIPPERS: 'LAC', LAKERS: 'LAL', GRIZZLIES: 'MEM', HEAT: 'MIA', BUCKS: 'MIL', TIMBERWOLVES: 'MIN', WOLVES: 'MIN', PELICANS: 'NOP', KNICKS: 'NYK', THUNDER: 'OKC', MAGIC: 'ORL', '76ERS': 'PHI', SIXERS: 'PHI', SUNS: 'PHX', 'TRAIL BLAZERS': 'POR', BLAZERS: 'POR', KINGS: 'SAC', SPURS: 'SAS', RAPTORS: 'TOR', JAZZ: 'UTA', WIZARDS: 'WAS' };
-const LISTS = { recaps: 'PLaMWIRum7wA0', games: 'PLftRqjkDhxkg', plays: 'PLfdv4i71uWHI' };
+// uploads: the NBA channel's newest full-length videos. latest: everything it posts, Shorts included.
+const LISTS = { recaps: 'PLaMWIRum7wA0', plays: 'PLfdv4i71uWHI', uploads: 'UULFWJ2lWNubArHWmf3FIHbfcQ', latest: 'UUWJ2lWNubArHWmf3FIHbfcQ', games: 'PLftRqjkDhxkg' };
 const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
 export const day = t => { const m = /([A-Za-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})/.exec(t.replace(/^.*\|/, '')) || /([A-Za-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})/.exec(t); const i = m ? MONTHS.indexOf(m[1].toLowerCase()) : -1; return i < 0 ? '' : `${m[3]}-${String(i + 1).padStart(2, '0')}-${m[2].padStart(2, '0')}`; };
 const plain = s => s.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
