@@ -52,7 +52,7 @@
     if (ot) why.push({ t: ot > 1 ? `${ot} overtimes` : 'Overtime', s: 1 });
     if (!over && g.period === 4 && lead <= 5 && left <= 5) why.push({ t: lead ? `${lead}-point game, under ${Math.max(1, Math.ceil(left))} min left` : 'Tied late', s: 1 });
     if (comeback >= 2) why.push({ t: now > 0 ? over ? `${who.name} cut a ${hole}-point deficit to ${now}` : `${who.name} were down ${hole}, now down ${now}` : `${who.name} came back from ${hole} down`, s: 1 });
-    if (hot >= 2) why.push({ t: `${star.n} has ${pts}` });
+    if (hot >= 2) why.push({ t: `${star.n} ${over ? 'had' : 'has'} ${pts}` });
     if (quality >= .75) why.push({ t: 'Two strong teams' });
     if (!over && done > .5 && c < .12) why.push({ t: 'Getting out of hand', s: 1 });
     return { x: Math.round(clamp(x, 0, 100)), why };

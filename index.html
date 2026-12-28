@@ -33,7 +33,10 @@ header{padding-block:16px 14px}h1{font-size:clamp(33px,7vw,48px);margin-block:12
 .ring b{font:800 clamp(62px,11vw,92px)/.8 var(--big)}.ring span{font-size:13px;font-weight:700;margin-top:8px;line-height:1}
 .under{background:light-dark(#17131a,#2b2430);color:#fff;padding-block:11px}.under .in{display:flex;flex-wrap:wrap;gap:3px 16px;align-items:baseline}.under b{font:800 25px var(--big)}
 h2{font-size:28px;margin:26px 0 10px}
-.g{display:grid;grid-template-columns:76px 1fr auto;background:var(--card);border-radius:12px;overflow:hidden;margin-bottom:10px;color:inherit;text-decoration:none}
+.g{display:grid;grid-template-columns:76px 1fr auto;background:var(--card);border-radius:12px;overflow:hidden;margin-bottom:10px;position:relative}
+.w{color:inherit;text-decoration:none}.w::after{content:"";position:absolute;inset:0;border-radius:inherit}.g .w{font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.why a{color:var(--soft);position:relative;padding:12px 0;margin:-12px 0}
+#hero>div{position:relative}.btn{background:#fff;color:#17131a;border-radius:22px;padding:10px 18px;min-height:44px;font-weight:700;margin-left:auto}
 .x{grid-row:1/span 2;display:grid;place-content:center;text-align:center;font:800 46px/.85 var(--big);background:var(--h);color:var(--hi)}.x small{font:700 13px 'Sofia Sans',sans-serif;margin-top:5px}
 .tm{padding:10px 12px;display:grid;gap:5px;align-content:center}
 .r{display:grid;grid-template-columns:34px 1fr auto;gap:9px;align-items:center}.r .logo,.r .disc{width:34px;height:30px}.r .disc{font-size:15px}
@@ -60,10 +63,11 @@ details p{color:var(--soft);max-width:66ch}details p+p{margin-top:8px}footer{pad
 <details><summary>Blackouts and how scoring works</summary>
   <p>Tap the teams that are blacked out for you. They still show up, but they won't be picked as the game to turn on. Saved on this device.</p><div id="local"></div>
   <p>The number updates every 15 seconds. A close score counts for the most, and counts more as time runs out. Good teams, a comeback from 12 or more, a player having a huge night and overtime all add to it. 80 or more means turn it on now.</p>
+  <p>Tap a game to open it on NBA.com, where League Pass plays it. Games on NBC, Peacock, ESPN, ABC or Prime Video aren't live on League Pass. Box score opens ESPN.</p>
   <p>Finished games get a replay score. Use Hide scores to pick one without spoilers. Games that haven't started show a preview score from the betting line and team records.</p>
 </details></main>
 <footer class="in">Data from ESPN's public scoreboard. Not affiliated with the NBA or ESPN.</footer>
-<script src="excite.js"></script>
+<script src="excite.js?v=2"></script>
 <script>
 {
 const C={ATL:'#C8102E',BOS:'#007A33',BKN:'#1B1B1D',CHA:'#00788C',CHI:'#CE1141',CLE:'#860038',DAL:'#00538C',DEN:'#0E2240',DET:'#1D42BA',GSW:'#1D428A',HOU:'#BA0C2F',IND:'#002D62',LAC:'#0C2340',LAL:'#552583',MEM:'#4F6A9E',MIA:'#98002E',MIL:'#00471B',MIN:'#236192',NOP:'#0C2340',NYK:'#006BB6',OKC:'#0072B5',ORL:'#0070B8',PHI:'#0062A8',PHX:'#1D1160',POR:'#C9282D',SAC:'#5A2D81',SAS:'#26282A',TOR:'#BD0F3A',UTA:'#3E2680',WAS:'#002B5C'};
@@ -79,15 +83,24 @@ const out=g=>!g.tv.length&&[g.away.code,g.home.code].some(k=>local.includes(k));
 const where=g=>g.tv.length?g.tv.join(', '):out(g)?'Blacked out':'League Pass';
 const tip=g=>new Date(g.date).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
 const clock=g=>g.state==='pre'?tip(g):g.state==='post'?(hide?'Final':g.detail):g.detail;
+let ids={};
+fetch('games.json').then(r=>r.json()).then(j=>{ids=j;if(games.length)draw()}).catch(()=>{});
+const et=d=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(d));
+// NBA.com's own link to a game's stream. Falls back to that day's game list if the game number isn't known.
+const watch=g=>{const day=et(g.date),far=x=>Math.abs(Date.parse(x[0])-Date.parse(day)),hit=[...(ids[g.away.code+g.home.code]||[])].sort((a,b)=>far(a)-far(b))[0];
+ if(!hit||far(hit)>60*864e5)return`https://www.nba.com/games?date=${day}`;
+ return`https://www.nba.com/game/${g.away.code}-vs-${g.home.code}-${hit[1]}`.toLowerCase()+(g.state==='post'?'?watchFullGame':g.tv.length?'':'?watchLive')};
+const wlink=(g,t,c='')=>`<a class="w ${c}" href="${watch(g)}" target="_blank" rel="noopener" aria-label="Watch ${esc(vs(g))}">${esc(t)}</a>`;
 const vs=g=>`${g.away.name} at ${g.home.name}`;
 const trend=g=>{const h=past[g.id]||[],o=h.find(p=>Date.now()-p.t<=5*6e4);if(g.state!=='in'||!o||Date.now()-o.t<5e4)return'';const d=g.x-o.x;return d>=6?'Heating up':d<=-6?'Cooling off':''};
 const row=g=>{const lead=g.home.score-g.away.score,show=g.state!=='pre'&&!hide;
  const r=(t,l)=>`<div class="r ${g.state==='pre'?'':'has'} ${show&&g.state==='post'&&l<0?'lose':''}">${logo(t.code)}<span><b>${esc(t.name)}</b> <small>${esc(t.rec)}</small></span>${show?`<i>${t.score}</i>`:''}</div>`;
  const w=g.why.filter(k=>!hide||!k.s).map(k=>`<span>${esc(k.t)}</span>`).join(''),tr=trend(g);
  const label=g.state==='pre'?'':`<em>${Excite.word(g.x,g.state==='post')}</em>`;
- return `<${g.link?`a href="${esc(g.link)}"`:'div'} class="g ${out(g)?'dim':''}"><div class="x l${g.off?0:lvl(g.x)}">${g.off?'–':g.x}<small>${g.state==='pre'?'preview':g.state==='post'?'replay':'live'}</small></div><div class="tm">${r(g.away,-lead)}${r(g.home,lead)}</div><div class="st"><b>${esc(g.off?g.detail:clock(g))}</b><span>${esc(where(g))}</span></div>${label||w||tr?`<div class="why">${label}${tr?`<em>${tr}</em>`:''}${w}</div>`:''}</${g.link?'a':'div'}>`};
+ const stats=g.link&&g.state!=='pre'?`<a href="${esc(g.link)}" target="_blank" rel="noopener">Box score</a>`:'';
+ return `<div class="g ${out(g)?'dim':''}"><div class="x l${g.off?0:lvl(g.x)}">${g.off?'–':g.x}<small>${g.state==='pre'?'preview':g.state==='post'?'replay':'live'}</small></div><div class="tm">${r(g.away,-lead)}${r(g.home,lead)}</div><div class="st"><b>${esc(g.off?g.detail:clock(g))}</b><span>${g.off?'':wlink(g,where(g))}</span></div>${label||w||tr?`<div class="why">${label}${tr?`<em>${tr}</em>`:''}${w}${stats}</div>`:''}</div>`};
 const side=(t)=>`<div class="side" style="--c:${C[t.code]||'#444'}">${logo(t.code)}<div class="who"><b>${esc(t.name)}</b>${hide?'':`<i>${t.score}</i>`}</div></div>`;
-const hero=g=>`<div class="court">${side(g.away)}${side(g.home)}<div class="ring ${g.x>=80?'now':''}"><b>${g.x}</b><span>${esc(clock(g))}</span></div></div><div class="under"><div class="in"><b>${Excite.word(g.x)}</b><span>${esc(where(g))}</span>${g.why.filter(k=>!hide||!k.s).map(k=>`<span>${esc(k.t)}</span>`).join('')}${trend(g)?`<span>${trend(g)}</span>`:''}</div></div>`;
+const hero=g=>`<div><div class="court">${side(g.away)}${side(g.home)}<div class="ring ${g.x>=80?'now':''}"><b>${g.x}</b><span>${esc(clock(g))}</span></div></div><div class="under"><div class="in"><b>${Excite.word(g.x)}</b>${g.why.filter(k=>!hide||!k.s).map(k=>`<span>${esc(k.t)}</span>`).join('')}${trend(g)?`<span>${trend(g)}</span>`:''}${wlink(g,g.tv.length?'Watch on '+where(g):'Watch on League Pass','btn')}</div></div></div>`;
 function draw(){
  const by=(a,b)=>b.x-a.x,live=games.filter(g=>g.state==='in').sort(by),pre=games.filter(g=>g.state==='pre').sort((a,b)=>a.off-b.off||new Date(a.date)-new Date(b.date)||by(a,b)),fin=games.filter(g=>g.state==='post').sort(by);
  const top=live.find(g=>!out(g)),next=pre.find(g=>!g.off&&!out(g));
