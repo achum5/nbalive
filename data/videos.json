@@ -1,5 +1,6 @@
 {
  "recaps": {
+  "2026-12-27": "m1cOZp_ecvI",
   "2026-12-26": "Rmol06OZu10",
   "2026-12-25": "rn7lrKwNgVo",
   "2026-12-23": "kvCo_uhSAeo",
@@ -17,6 +18,20 @@
   "2026-12-11": "OeoQIJn6bl8"
  },
  "chapters": {
+  "2026-12-27": {
+   "MINGSW": 0,
+   "PHILAC": 144,
+   "CHAMIA": 264,
+   "BKNNYK": 369,
+   "PORDET": 475,
+   "UTASAC": 587,
+   "MEMLAL": 691,
+   "OKCHOU": 810,
+   "WASCLE": 911,
+   "INDDEN": 1013,
+   "ATLSAS": 1114,
+   "MILORL": 1218
+  },
   "2026-12-26": {
    "CHAATL": 0,
    "DETCHI": 156,
@@ -160,6 +175,7 @@
   }
  },
  "plays": {
+  "2026-12-27": "VWOm_D_kt1A",
   "2026-12-26": "t7gK2ZXr5vw",
   "2026-12-25": "4C9TL1LUkyw",
   "2026-12-23": "z02duggh2zQ",
@@ -178,9 +194,10 @@
  },
  "endings": {
   "2026-12-27:UTASAC": "JQiiSg4b0is",
+  "2026-12-27:MINGSW": "dTPN7DBZKiA",
   "2026-12-26:PHXDAL": "8GIkqxmwhqw",
   "2026-12-26:NOPBKN": "CND7vV3_Aro",
-  "2026-12-20:HOUTOR": "O1-iBWg-8AU",
-  "2026-12-25:SASNYK": "8KmrG92bnJs"
+  "2026-12-25:SASNYK": "8KmrG92bnJs",
+  "2026-12-20:HOUTOR": "O1-iBWg-8AU"
  }
 }
