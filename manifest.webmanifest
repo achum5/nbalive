@@ -1,0 +1,1 @@
+{"name": "NBA excitement scores", "short_name": "NBA live", "start_url": "./", "display": "standalone", "background_color": "#151216", "theme_color": "#151216", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}
