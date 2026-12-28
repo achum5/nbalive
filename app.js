@@ -17,7 +17,7 @@ async function get(u,ttl=0){const h=mem.get(u);if(h&&Date.now()-h.t<ttl)return h
  try{const r=await fetch(u,{signal:ac.signal});if(!r.ok)throw Error(r.status);const d=await r.json();mem.set(u,{t:Date.now(),d});return d}finally{clearTimeout(k)}}
 const V0={recaps:{},chapters:{},plays:{},endings:{}};let ids={},vids=V0,reps={};
 const guides={};
-const own=async(p,ttl)=>{try{return await get(RAW+p,ttl)}catch{return get(p,ttl)}};
+const own=async(p,ttl)=>{const m=mem.get(p+'*');if(m&&Date.now()-m.t<ttl)return m.d;try{const d=await get(RAW+p+'?m='+Math.floor(Date.now()/12e4));mem.set(p+'*',{t:Date.now(),d});return d}catch{return get(p,ttl)}};
 const loadOwn=()=>Promise.allSettled([get('games.json',864e5).then(d=>ids=d),own('data/videos.json',12e4).then(d=>vids={...V0,...d}),own('data/replays.json',12e4).then(d=>reps=d)]);
 const loadGuide=async d=>{if(guides[d]&&Date.now()-guides[d].t<3e5)return guides[d].d;let g=null;try{g=await own(`data/guide/${d}.json`,3e5)}catch{}guides[d]={t:Date.now(),d:g};return g};
 
@@ -49,7 +49,7 @@ function card(g,gd){const lead=g.home.score-g.away.score,show=g.state!=='pre'&&!
  const r=(t,l)=>`<div class="r ${g.state==='pre'?'':'has'} ${show&&g.state==='post'&&l<0?'lose':''}">${logo(t.code)}<span><b>${esc(t.name)}</b>${fav.includes(t.code)?' <span aria-label="favorite">★</span>':''} <small>${esc(t.rec)}</small></span>${show?`<i>${t.score}</i>`:''}</div>`;
  const w=g.why.filter(k=>seen(g,k)).map(k=>`<span>${esc(k.t)}</span>`).join(''),tr=trend(g),first=g.state==='pre'&&n?.why?.[0]?`<span>${esc(n.why[0])}</span>`:'';
  const label=g.state==='pre'?'':`<em>${Excite.word(g.x,g.state==='post')}</em>`;
- const acts=g.off?'':g.state==='post'?(part(g)?ext(ytv(part(g).id,part(g).t),'YouTube recap'):ext(ytq(g),'YouTube'))+(nba(g)?ext(nba(g)+'?watchRecap=true','NBA.com recap'):'')+ext(watch(g),'Full game'):'';
+ const acts=g.off?'':g.state==='post'?(part(g)?ext(ytv(part(g).id,part(g).t),'YouTube recap'):ext(ytq(g),'YouTube'))+(finish(g)&&!hide?ext(ytv(finish(g)),'Wild finish'):'')+(nba(g)?ext(nba(g)+'?watchRecap=true','NBA.com recap'):'')+ext(watch(g),'Full game'):'';
  return `<div class="g ${out(g)&&g.state!=='post'?'dim':''}"><div class="x l${g.off?0:lvl(g.x)}">${g.off?'–':g.x}<small>${g.state==='pre'?'preview':g.state==='post'?'replay':'live'}</small></div><a class="tm" href="#game-${esc(g.id)}" aria-label="${esc(vs(g))} details">${r(g.away,-lead)}${r(g.home,lead)}</a><div class="st"><b>${esc(clock(g))}</b>${g.state==='post'||g.off?'':ext(watch(g),esc(where(g)),'w')}</div>${label||w||tr||first?`<div class="why">${label}${tr?`<em>${tr}</em>`:''}${w}${first}</div>`:''}${acts?`<div class="acts">${acts}</div>`:''}</div>`}
 const side=(t,s,sub)=>`<div class="side" style="--c:${T[t.code]?.[2]||'#444'}">${logo(t.code)}<div class="who"><b>${esc(t.name)}</b>${s?`<i>${t.score}</i>`:`<small>${esc(sub??t.rec)}</small>`}</div></div>`;
 const hero=g=>`<div class="court">${side(g.away,!hide)}${side(g.home,!hide)}<div class="ring ${g.x>=80?'now':''}"><b>${g.x}</b><span>${esc(clock(g))}</span></div></div><div class="under"><div class="in"><b>${Excite.word(g.x)}</b>${g.why.filter(k=>seen(g,k)).map(k=>`<span>${esc(k.t)}</span>`).join('')}${trend(g)?`<span>${trend(g)}</span>`:''}${ext(watch(g),g.tv.length?'Watch on '+esc(where(g)):'Watch on League Pass','btn')}</div></div>`;
