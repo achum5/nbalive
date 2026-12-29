@@ -1,0 +1,511 @@
+{
+  "date": "2026-12-29",
+  "headline": "Rockets at Lakers is the one to watch",
+  "summary": "Second against third in the West with a tight spread, Austin Reaves coming off 40 points, and Luka Doncic questionable.",
+  "games": [
+    {
+      "score": 87,
+      "matchup": 44,
+      "watchability": 43,
+      "away": "HOU",
+      "awayRecord": "22-9",
+      "awayStar": {
+        "n": "Alperen Sengun",
+        "no": "28"
+      },
+      "home": "LAL",
+      "homeRecord": "24-8",
+      "homeStar": {
+        "n": "Austin Reaves",
+        "no": "15"
+      },
+      "time": "10:30 PM",
+      "tv": "NBC, Peacock",
+      "blackout": false,
+      "started": false,
+      "why": [
+        "Second against third in the West, and Houston is favored by only 3.5 on the road.",
+        "Houston won the first meeting 110-105 on November 30.",
+        "Austin Reaves scored 40 on Sunday, the second straight game Luka Doncic missed."
+      ],
+      "players": [
+        {
+          "name": "Luka Doncic",
+          "team": "LAL",
+          "no": "77",
+          "status": "Questionable",
+          "detail": "right quad, missed last two games"
+        },
+        {
+          "name": "Austin Reaves",
+          "team": "LAL",
+          "no": "15",
+          "status": "Playing",
+          "detail": "40 points Sunday, has been ill"
+        },
+        {
+          "name": "Alperen Sengun",
+          "team": "HOU",
+          "no": "28",
+          "status": "Playing",
+          "detail": "36 points, 18 rebounds Sunday"
+        },
+        {
+          "name": "Kevin Durant",
+          "team": "HOU",
+          "no": "7",
+          "status": "Playing",
+          "detail": "not on the injury report"
+        },
+        {
+          "name": "Cameron Carr",
+          "team": "LAL",
+          "status": "Out",
+          "detail": "hip"
+        }
+      ],
+      "watchFor": "Sengun against Walker Kessler inside, and whether Doncic plays. He is averaging 36.0 points. Houston also needs a better shooting night after going 5 for 26 from three on Sunday."
+    },
+    {
+      "score": 82,
+      "matchup": 41,
+      "watchability": 41,
+      "away": "MIA",
+      "awayRecord": "20-12",
+      "home": "DAL",
+      "homeRecord": "19-11",
+      "time": "8:00 PM",
+      "tv": "NBC, Peacock",
+      "blackout": false,
+      "started": false,
+      "why": [
+        "Giannis Antetokounmpo against Cooper Flagg in a near coin flip. Miami is favored by 1.5.",
+        "Dallas has won four straight. Miami has lost three straight.",
+        "Dallas won the first meeting 113-109 in October."
+      ],
+      "players": [
+        {
+          "name": "Giannis Antetokounmpo",
+          "team": "MIA",
+          "status": "Playing",
+          "detail": "27.2 points, 12.3 rebounds a game"
+        },
+        {
+          "name": "Cooper Flagg",
+          "team": "DAL",
+          "no": "32",
+          "status": "Playing",
+          "detail": "27.6 points, 8.2 assists a game"
+        },
+        {
+          "name": "Kyrie Irving",
+          "team": "DAL",
+          "no": "11",
+          "status": "Out",
+          "detail": "knee management"
+        },
+        {
+          "name": "P.J. Washington",
+          "team": "DAL",
+          "status": "Out",
+          "detail": "finger"
+        },
+        {
+          "name": "Dereck Lively II",
+          "team": "DAL",
+          "status": "Out",
+          "detail": "foot"
+        }
+      ],
+      "watchFor": "How Miami defends Flagg, who has to create most of the offense with Irving out. Dallas is also short on size against Giannis."
+    },
+    {
+      "score": 74,
+      "matchup": 42,
+      "watchability": 32,
+      "away": "SAS",
+      "awayRecord": "28-6",
+      "home": "MEM",
+      "homeRecord": "22-12",
+      "time": "8:00 PM",
+      "tv": "League Pass. Backup: your Grizzlies stream",
+      "blackout": false,
+      "started": false,
+      "why": [
+        "The West leaders have won five straight and are favored by 4.5.",
+        "San Antonio beat Memphis 109-91 here in the NBA Cup semifinal on December 8.",
+        "This drops a tier if Victor Wembanyama sits again. He missed Sunday's game."
+      ],
+      "players": [
+        {
+          "name": "Victor Wembanyama",
+          "team": "SAS",
+          "no": "1",
+          "status": "Questionable",
+          "detail": "left ankle"
+        },
+        {
+          "name": "De'Aaron Fox",
+          "team": "SAS",
+          "no": "4",
+          "status": "Out",
+          "detail": "hamstring"
+        },
+        {
+          "name": "Dylan Harper",
+          "team": "SAS",
+          "status": "Playing",
+          "detail": "running the offense with Fox out"
+        },
+        {
+          "name": "Cameron Boozer",
+          "team": "MEM",
+          "status": "Playing",
+          "detail": "back in the starting five Sunday"
+        },
+        {
+          "name": "Ty Jerome",
+          "team": "MEM",
+          "status": "Out",
+          "detail": "hamstring"
+        },
+        {
+          "name": "Kris Murray",
+          "team": "MEM",
+          "status": "Questionable",
+          "detail": "back"
+        }
+      ],
+      "watchFor": "Harper has had at least seven assists in five of his last seven games. Memphis has scored 104 or fewer in four of its last six, so points could be hard to find."
+    },
+    {
+      "score": 51,
+      "matchup": 33,
+      "watchability": 18,
+      "away": "ORL",
+      "awayRecord": "17-14",
+      "home": "CHA",
+      "homeRecord": "13-18",
+      "time": "7:00 PM",
+      "tv": "League Pass",
+      "blackout": false,
+      "started": false,
+      "why": [
+        "Charlotte has won four straight and is favored by just 1.5.",
+        "Orlando is missing both Paolo Banchero and Franz Wagner."
+      ],
+      "players": [
+        {
+          "name": "Paolo Banchero",
+          "team": "ORL",
+          "no": "5",
+          "status": "Out",
+          "detail": "ankle"
+        },
+        {
+          "name": "Franz Wagner",
+          "team": "ORL",
+          "no": "22",
+          "status": "Out",
+          "detail": "ankle"
+        },
+        {
+          "name": "Coby White",
+          "team": "CHA",
+          "status": "Out",
+          "detail": "groin"
+        },
+        {
+          "name": "Kon Knueppel",
+          "team": "CHA",
+          "status": "Out",
+          "detail": "hamstring"
+        },
+        {
+          "name": "Naz Reid",
+          "team": "CHA",
+          "status": "Probable",
+          "detail": "knee"
+        }
+      ],
+      "watchFor": "Brandon Miller and Reid trying to extend the streak. It should be close but low scoring."
+    },
+    {
+      "score": 49,
+      "matchup": 27,
+      "watchability": 22,
+      "away": "CHI",
+      "awayRecord": "13-18",
+      "home": "ATL",
+      "homeRecord": "18-13",
+      "time": "7:00 PM",
+      "tv": "League Pass",
+      "blackout": false,
+      "started": false,
+      "why": [
+        "Chicago won the first meeting 125-117 in overtime.",
+        "Atlanta has lost two straight, the last one by 36 in San Antonio, and is favored by 5.5."
+      ],
+      "players": [
+        {
+          "name": "Jalen Johnson",
+          "team": "ATL",
+          "no": "1",
+          "status": "Out",
+          "detail": "ankle"
+        },
+        {
+          "name": "CJ McCollum",
+          "team": "ATL",
+          "status": "Questionable",
+          "detail": "calf"
+        },
+        {
+          "name": "Nic Claxton",
+          "team": "CHI",
+          "status": "Questionable",
+          "detail": "foot"
+        },
+        {
+          "name": "Josh Giddey",
+          "team": "CHI",
+          "no": "3",
+          "status": "Playing",
+          "detail": "not on the injury report"
+        }
+      ],
+      "watchFor": "Giddey and Norman Powell against a thin Hawks team. The Bulls host the Celtics tomorrow, so this is a quick scouting look."
+    },
+    {
+      "score": 47,
+      "matchup": 24,
+      "watchability": 23,
+      "away": "BKN",
+      "awayRecord": "12-20",
+      "home": "POR",
+      "homeRecord": "17-15",
+      "time": "10:00 PM",
+      "tv": "League Pass",
+      "blackout": false,
+      "started": false,
+      "why": [
+        "Damian Lillard could return. He is questionable for the first time since his calf injury.",
+        "Portland has lost four straight, and Brooklyn beat them last week. The Blazers are favored by 6.5."
+      ],
+      "players": [
+        {
+          "name": "Damian Lillard",
+          "team": "POR",
+          "no": "0",
+          "status": "Questionable",
+          "detail": "calf"
+        },
+        {
+          "name": "Donovan Clingan",
+          "team": "POR",
+          "status": "Questionable",
+          "detail": "ankle"
+        },
+        {
+          "name": "Shaedon Sharpe",
+          "team": "POR",
+          "status": "Out",
+          "detail": "knee"
+        },
+        {
+          "name": "Trey Murphy III",
+          "team": "BKN",
+          "status": "Playing",
+          "detail": "not on the injury report"
+        }
+      ],
+      "watchFor": "Whether Lillard is active. If he plays, his minutes may be limited."
+    },
+    {
+      "score": 46,
+      "matchup": 20,
+      "watchability": 26,
+      "away": "PHI",
+      "awayRecord": "21-11",
+      "home": "SAC",
+      "homeRecord": "4-26",
+      "time": "10:00 PM",
+      "tv": "League Pass",
+      "blackout": false,
+      "started": false,
+      "why": [
+        "Philadelphia is favored by 8.5, and LeBron James and Joel Embiid are both questionable.",
+        "Sacramento has lost four straight and is 4-26."
+      ],
+      "players": [
+        {
+          "name": "LeBron James",
+          "team": "PHI",
+          "status": "Questionable",
+          "detail": "back management"
+        },
+        {
+          "name": "Joel Embiid",
+          "team": "PHI",
+          "no": "21",
+          "status": "Questionable",
+          "detail": "ankle management"
+        },
+        {
+          "name": "Tyrese Maxey",
+          "team": "PHI",
+          "no": "0",
+          "status": "Playing",
+          "detail": "24.7 points a game"
+        },
+        {
+          "name": "Darius Acuff Jr.",
+          "team": "SAC",
+          "status": "Playing",
+          "detail": "rookie guard"
+        },
+        {
+          "name": "Keegan Murray",
+          "team": "SAC",
+          "status": "Out",
+          "detail": "ankle"
+        }
+      ],
+      "watchFor": "Maxey against rookie Darius Acuff Jr. The 76ers needed a close finish to beat the Clippers 119-117 on Sunday."
+    },
+    {
+      "score": 33,
+      "matchup": 12,
+      "watchability": 21,
+      "away": "MIL",
+      "awayRecord": "5-28",
+      "home": "OKC",
+      "homeRecord": "18-14",
+      "time": "8:00 PM",
+      "tv": "League Pass",
+      "blackout": false,
+      "started": false,
+      "why": [
+        "Milwaukee has lost 10 straight and Oklahoma City is favored by 12.5. The Bucks did win the first meeting 119-111."
+      ],
+      "players": [
+        {
+          "name": "Shai Gilgeous-Alexander",
+          "team": "OKC",
+          "no": "2",
+          "status": "Playing",
+          "detail": "30.7 points a game"
+        },
+        {
+          "name": "Chet Holmgren",
+          "team": "OKC",
+          "no": "7",
+          "status": "Out",
+          "detail": "knee"
+        },
+        {
+          "name": "Jalen Williams",
+          "team": "OKC",
+          "no": "8",
+          "status": "Out",
+          "detail": "leg"
+        },
+        {
+          "name": "Myles Turner",
+          "team": "MIL",
+          "status": "Out",
+          "detail": "knee"
+        }
+      ]
+    },
+    {
+      "score": 27,
+      "matchup": 15,
+      "watchability": 12,
+      "away": "LAC",
+      "awayRecord": "6-25",
+      "home": "IND",
+      "homeRecord": "14-18",
+      "time": "7:00 PM",
+      "tv": "League Pass outside the Pacers' area",
+      "blackout": true,
+      "started": false,
+      "why": [
+        "Indiana is favored by 6.5 at home, but Tyrese Haliburton is out and Pascal Siakam is questionable."
+      ],
+      "players": [
+        {
+          "name": "Tyrese Haliburton",
+          "team": "IND",
+          "no": "0",
+          "status": "Out",
+          "detail": "hamstring"
+        },
+        {
+          "name": "Pascal Siakam",
+          "team": "IND",
+          "no": "43",
+          "status": "Questionable",
+          "detail": "personal"
+        },
+        {
+          "name": "Darius Garland",
+          "team": "LAC",
+          "status": "Questionable",
+          "detail": "ankle"
+        },
+        {
+          "name": "Bradley Beal",
+          "team": "LAC",
+          "status": "Out",
+          "detail": "knee"
+        }
+      ]
+    }
+  ],
+  "plan": [
+    {
+      "time": "7:00 PM",
+      "what": "Magic at Hornets if you want something on early."
+    },
+    {
+      "time": "8:00 PM",
+      "what": "Start with Heat at Mavericks on NBC or Peacock."
+    },
+    {
+      "time": "Halftime",
+      "what": "Check Spurs at Grizzlies, and move there if Wembanyama is playing and it is the closer game."
+    },
+    {
+      "time": "10:30 PM",
+      "what": "Switch to Rockets at Lakers and stay there. Use Peacock if your NBC station is not showing it."
+    }
+  ],
+  "injuryNote": "Statuses are from the 9:00 AM Eastern injury report, checked against news through about 2:20 PM for Doncic and 1:15 PM for Wembanyama. The report used did not say which teams had yet to file, and teams in the late Pacific games had until 4:00 PM. Still undecided: Luka Doncic, Victor Wembanyama, LeBron James, Joel Embiid, Damian Lillard and Pascal Siakam.",
+  "sources": [
+    {
+      "title": "Injury report (TalkBasket)",
+      "url": "https://www.talkbasket.net/236962-nba-injury-report-wembanyama-doncic-listed-on-tuesday-december-29"
+    },
+    {
+      "title": "Rockets at Lakers (Respect My Region)",
+      "url": "https://respectmyregion.com/rockets-lakers-preview-december-29-2026/"
+    },
+    {
+      "title": "Heat at Mavericks (CBS Sports)",
+      "url": "https://www.cbssports.com/betting/news/mavericks-heat-prediction-odds-time-2026-nba-picks-tuesday-december-29/"
+    },
+    {
+      "title": "Spurs at Grizzlies (Yahoo Sports)",
+      "url": "https://sports.yahoo.com/nba/articles/kris-murray-status-looms-over-181309925.html"
+    },
+    {
+      "title": "Spreads and records (Handicappers Hideaway)",
+      "url": "https://handicappershideaway.com/december-29-nba-ncaa-basketball-betting/"
+    },
+    {
+      "title": "TV schedule (Sports Media Watch)",
+      "url": "https://www.sportsmediawatch.com/tv-schedules/nba-tv-schedule/"
+    }
+  ]
+}
