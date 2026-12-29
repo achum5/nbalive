@@ -34,7 +34,7 @@
           "team": "LAL",
           "no": "77",
           "status": "Questionable",
-          "detail": "right quad, missed last two games"
+          "detail": "right quad, was on the court at shootaround"
         },
         {
           "name": "Austin Reaves",
@@ -179,6 +179,51 @@
       "watchFor": "Harper has had at least seven assists in five of his last seven games. Memphis has scored 104 or fewer in four of its last six, so points could be hard to find."
     },
     {
+      "score": 54,
+      "matchup": 25,
+      "watchability": 29,
+      "away": "BKN",
+      "awayRecord": "12-20",
+      "home": "POR",
+      "homeRecord": "17-15",
+      "time": "10:00 PM",
+      "tv": "League Pass",
+      "blackout": false,
+      "started": false,
+      "why": [
+        "Damian Lillard is back after missing 14 games with a calf problem. He has been cleared and is listed as available.",
+        "Portland has lost four straight, and Brooklyn beat them last week. The Blazers were favored by 6.5 earlier today."
+      ],
+      "players": [
+        {
+          "name": "Damian Lillard",
+          "team": "POR",
+          "no": "0",
+          "status": "Back",
+          "detail": "calf, first game in over a month"
+        },
+        {
+          "name": "Donovan Clingan",
+          "team": "POR",
+          "status": "Questionable",
+          "detail": "ankle"
+        },
+        {
+          "name": "Shaedon Sharpe",
+          "team": "POR",
+          "status": "Out",
+          "detail": "knee"
+        },
+        {
+          "name": "Trey Murphy III",
+          "team": "BKN",
+          "status": "Playing",
+          "detail": "not on the injury report"
+        }
+      ],
+      "watchFor": "Lillard's first game in more than a month. His minutes will likely be limited, so catch the start."
+    },
+    {
       "score": 51,
       "matchup": 33,
       "watchability": 18,
@@ -231,9 +276,9 @@
       "watchFor": "Brandon Miller and Reid trying to extend the streak. It should be close but low scoring."
     },
     {
-      "score": 49,
+      "score": 50,
       "matchup": 27,
-      "watchability": 22,
+      "watchability": 23,
       "away": "CHI",
       "awayRecord": "13-18",
       "home": "ATL",
@@ -257,13 +302,13 @@
         {
           "name": "CJ McCollum",
           "team": "ATL",
-          "status": "Questionable",
+          "status": "Probable",
           "detail": "calf"
         },
         {
           "name": "Nic Claxton",
           "team": "CHI",
-          "status": "Questionable",
+          "status": "Probable",
           "detail": "foot"
         },
         {
@@ -277,54 +322,9 @@
       "watchFor": "Giddey and Norman Powell against a thin Hawks team. The Bulls host the Celtics tomorrow, so this is a quick scouting look."
     },
     {
-      "score": 47,
-      "matchup": 24,
-      "watchability": 23,
-      "away": "BKN",
-      "awayRecord": "12-20",
-      "home": "POR",
-      "homeRecord": "17-15",
-      "time": "10:00 PM",
-      "tv": "League Pass",
-      "blackout": false,
-      "started": false,
-      "why": [
-        "Damian Lillard could return. He is questionable for the first time since his calf injury.",
-        "Portland has lost four straight, and Brooklyn beat them last week. The Blazers are favored by 6.5."
-      ],
-      "players": [
-        {
-          "name": "Damian Lillard",
-          "team": "POR",
-          "no": "0",
-          "status": "Questionable",
-          "detail": "calf"
-        },
-        {
-          "name": "Donovan Clingan",
-          "team": "POR",
-          "status": "Questionable",
-          "detail": "ankle"
-        },
-        {
-          "name": "Shaedon Sharpe",
-          "team": "POR",
-          "status": "Out",
-          "detail": "knee"
-        },
-        {
-          "name": "Trey Murphy III",
-          "team": "BKN",
-          "status": "Playing",
-          "detail": "not on the injury report"
-        }
-      ],
-      "watchFor": "Whether Lillard is active. If he plays, his minutes may be limited."
-    },
-    {
-      "score": 46,
+      "score": 43,
       "matchup": 20,
-      "watchability": 26,
+      "watchability": 23,
       "away": "PHI",
       "awayRecord": "21-11",
       "home": "SAC",
@@ -334,7 +334,7 @@
       "blackout": false,
       "started": false,
       "why": [
-        "Philadelphia is favored by 8.5, and LeBron James and Joel Embiid are both questionable.",
+        "Jaylen Brown is out, and LeBron James and Joel Embiid are both still questionable. Philadelphia was favored by 8.5 earlier today.",
         "Sacramento has lost four straight and is 4-26."
       ],
       "players": [
@@ -350,6 +350,12 @@
           "no": "21",
           "status": "Questionable",
           "detail": "ankle management"
+        },
+        {
+          "name": "Jaylen Brown",
+          "team": "PHI",
+          "status": "Out",
+          "detail": "hamstring management"
         },
         {
           "name": "Tyrese Maxey",
@@ -371,12 +377,12 @@
           "detail": "ankle"
         }
       ],
-      "watchFor": "Maxey against rookie Darius Acuff Jr. The 76ers needed a close finish to beat the Clippers 119-117 on Sunday."
+      "watchFor": "Tyrese Maxey against rookie Darius Acuff Jr. The 76ers play again tomorrow in Phoenix, so check who is active before tuning in."
     },
     {
-      "score": 33,
+      "score": 32,
       "matchup": 12,
-      "watchability": 21,
+      "watchability": 20,
       "away": "MIL",
       "awayRecord": "5-28",
       "home": "OKC",
@@ -415,13 +421,19 @@
           "team": "MIL",
           "status": "Out",
           "detail": "knee"
+        },
+        {
+          "name": "Ryan Rollins",
+          "team": "MIL",
+          "status": "Out",
+          "detail": "back spasm"
         }
       ]
     },
     {
-      "score": 27,
+      "score": 26,
       "matchup": 15,
-      "watchability": 12,
+      "watchability": 11,
       "away": "LAC",
       "awayRecord": "6-25",
       "home": "IND",
@@ -431,7 +443,7 @@
       "blackout": true,
       "started": false,
       "why": [
-        "Indiana is favored by 6.5 at home, but Tyrese Haliburton is out and Pascal Siakam is questionable."
+        "Indiana is favored by 6.5 at home, but Tyrese Haliburton is out, Pascal Siakam is questionable and Darius Garland is doubtful for the Clippers."
       ],
       "players": [
         {
@@ -451,7 +463,7 @@
         {
           "name": "Darius Garland",
           "team": "LAC",
-          "status": "Questionable",
+          "status": "Doubtful",
           "detail": "ankle"
         },
         {
@@ -477,27 +489,31 @@
       "what": "Check Spurs at Grizzlies, and move there if Wembanyama is playing and it is the closer game."
     },
     {
+      "time": "10:00 PM",
+      "what": "If Heat at Mavericks is over or decided, watch the start of Nets at Trail Blazers for Lillard's return."
+    },
+    {
       "time": "10:30 PM",
       "what": "Switch to Rockets at Lakers and stay there. Use Peacock if your NBC station is not showing it."
     }
   ],
-  "injuryNote": "Statuses are from the 9:00 AM Eastern injury report, checked against news through about 2:20 PM for Doncic and 1:15 PM for Wembanyama. The report used did not say which teams had yet to file, and teams in the late Pacific games had until 4:00 PM. Still undecided: Luka Doncic, Victor Wembanyama, LeBron James, Joel Embiid, Damian Lillard and Pascal Siakam.",
+  "injuryNote": "Statuses are from ESPN's injury list as of about 1:50 PM Eastern, plus later news: Doncic at 2:11 PM, the 76ers at 4:00 PM and Lillard at 4:03 PM. The league's own afternoon report could not be opened, so it is not confirmed whether any team had yet to file. Still undecided: Luka Doncic, Victor Wembanyama, LeBron James, Joel Embiid and Pascal Siakam.",
   "sources": [
     {
-      "title": "Injury report (TalkBasket)",
-      "url": "https://www.talkbasket.net/236962-nba-injury-report-wembanyama-doncic-listed-on-tuesday-december-29"
+      "title": "NBA injuries (ESPN)",
+      "url": "https://www.espn.com/nba/injuries"
+    },
+    {
+      "title": "Jaylen Brown out, LeBron and Embiid questionable (PhillyVoice)",
+      "url": "https://www.phillyvoice.com/sixers-76ers-news-analysis-vs-kings-lebron-james-joel-embiid-jaylen-brown-injury-update-report-status-nba/"
+    },
+    {
+      "title": "Damian Lillard available (NBC Sports)",
+      "url": "https://nbcsports.com/fantasy/basketball/player-news/2026-12-29/damian-lillard-calf-available-tuesday-vs-nets"
     },
     {
       "title": "Rockets at Lakers (Respect My Region)",
       "url": "https://respectmyregion.com/rockets-lakers-preview-december-29-2026/"
-    },
-    {
-      "title": "Heat at Mavericks (CBS Sports)",
-      "url": "https://www.cbssports.com/betting/news/mavericks-heat-prediction-odds-time-2026-nba-picks-tuesday-december-29/"
-    },
-    {
-      "title": "Spurs at Grizzlies (Yahoo Sports)",
-      "url": "https://sports.yahoo.com/nba/articles/kris-murray-status-looms-over-181309925.html"
     },
     {
       "title": "Spreads and records (Handicappers Hideaway)",
