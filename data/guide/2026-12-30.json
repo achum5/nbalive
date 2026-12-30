@@ -1,0 +1,387 @@
+{
+  "date": "2026-12-30",
+  "headline": "76ers at Suns is the one to watch",
+  "summary": "It has the closest spread found today and Devin Booker on a scoring tear, though LeBron James and Joel Embiid are sitting out for Philadelphia.",
+  "games": [
+    {
+      "score": 67,
+      "matchup": 34,
+      "watchability": 33,
+      "away": "PHI",
+      "awayRecord": "22-11",
+      "awayStar": {
+        "n": "Tyrese Maxey",
+        "no": "0"
+      },
+      "home": "PHX",
+      "homeRecord": "16-16",
+      "homeStar": {
+        "n": "Devin Booker",
+        "no": "1"
+      },
+      "time": "9:00 PM",
+      "tv": "League Pass",
+      "blackout": false,
+      "started": false,
+      "why": [
+        "The closest spread found today. Phoenix was favored by 3.5 this morning.",
+        "Devin Booker is averaging 33.9 points over his last eight games.",
+        "LeBron James and Joel Embiid are both out, so Tyrese Maxey and Jaylen Brown have to carry Philadelphia on the second night of a back-to-back."
+      ],
+      "players": [
+        {
+          "name": "Devin Booker",
+          "team": "PHX",
+          "no": "1",
+          "status": "Playing",
+          "detail": "32 points Monday against Golden State"
+        },
+        {
+          "name": "Tyrese Maxey",
+          "team": "PHI",
+          "no": "0",
+          "status": "Playing",
+          "detail": "nine assists Tuesday in Sacramento"
+        },
+        {
+          "name": "Jaylen Brown",
+          "team": "PHI",
+          "status": "Playing",
+          "detail": "off the injury report after sitting Tuesday, hamstring"
+        },
+        {
+          "name": "LeBron James",
+          "team": "PHI",
+          "status": "Out",
+          "detail": "back management"
+        },
+        {
+          "name": "Joel Embiid",
+          "team": "PHI",
+          "no": "21",
+          "status": "Out",
+          "detail": "ankle management"
+        },
+        {
+          "name": "Dillon Brooks",
+          "team": "PHX",
+          "status": "Out",
+          "detail": "knee"
+        }
+      ],
+      "watchFor": "Booker against Maxey. Booker averages 32.8 points when Dillon Brooks is out, compared with 25.7 when he plays. Also see how Brown moves after a run of poor games around his hamstring trouble."
+    },
+    {
+      "score": 57,
+      "matchup": 23,
+      "watchability": 34,
+      "away": "BOS",
+      "awayRecord": "24-8",
+      "home": "CHI",
+      "homeRecord": "13-19",
+      "time": "8:00 PM",
+      "tv": "League Pass",
+      "blackout": false,
+      "started": false,
+      "why": [
+        "Boston leads the East, has won at least 12 straight and is close to full strength.",
+        "It could get lopsided. Boston is favored by 11.5 and beat Chicago 134-99 and 125-111 in October.",
+        "Chicago is on the second night of a back-to-back after a one-point loss in Atlanta."
+      ],
+      "players": [
+        {
+          "name": "Jayson Tatum",
+          "team": "BOS",
+          "no": "0",
+          "status": "Playing",
+          "detail": "27.1 points a game"
+        },
+        {
+          "name": "Paul George",
+          "team": "BOS",
+          "status": "Playing",
+          "detail": "18.7 points a game"
+        },
+        {
+          "name": "Payton Pritchard",
+          "team": "BOS",
+          "status": "Playing",
+          "detail": "18.1 points a game in December"
+        },
+        {
+          "name": "Devin Carter",
+          "team": "BOS",
+          "status": "Out",
+          "detail": "wrist"
+        },
+        {
+          "name": "Norman Powell",
+          "team": "CHI",
+          "status": "Playing",
+          "detail": "21.0 points a game"
+        },
+        {
+          "name": "Nic Claxton",
+          "team": "CHI",
+          "status": "Probable",
+          "detail": "foot"
+        }
+      ],
+      "watchFor": "Whether tired Bulls legs can score on the defense that allows the fewest points in the league. Matas Buzelis against Tatum is the matchup to follow."
+    },
+    {
+      "score": 55,
+      "matchup": 27,
+      "watchability": 28,
+      "away": "HOU",
+      "awayRecord": "22-10",
+      "home": "GSW",
+      "homeRecord": "16-17",
+      "time": "10:00 PM",
+      "tv": "NBA TV",
+      "blackout": false,
+      "started": false,
+      "why": [
+        "Golden State's first game since agreeing to trade for Anthony Davis. Draymond Green, Kristaps Porzingis and Moses Moody are leaving, and Davis is not playing yet.",
+        "Stephen Curry is out, and the Warriors are 4-10 without him. Houston was favored by 7.5 this morning.",
+        "Houston is on the second night of a back-to-back after losing 131-113 to the Lakers."
+      ],
+      "players": [
+        {
+          "name": "Alperen Sengun",
+          "team": "HOU",
+          "no": "28",
+          "status": "Playing",
+          "detail": "30 points Tuesday"
+        },
+        {
+          "name": "Kevin Durant",
+          "team": "HOU",
+          "no": "7",
+          "status": "Playing",
+          "detail": "not on ESPN's injury list, Houston's report not seen"
+        },
+        {
+          "name": "Tari Eason",
+          "team": "HOU",
+          "status": "Questionable",
+          "detail": "thigh"
+        },
+        {
+          "name": "Stephen Curry",
+          "team": "GSW",
+          "no": "30",
+          "status": "Out",
+          "detail": "knee"
+        },
+        {
+          "name": "Anthony Davis",
+          "team": "GSW",
+          "status": "Out",
+          "detail": "trade not final"
+        },
+        {
+          "name": "Jimmy Butler",
+          "team": "GSW",
+          "status": "Out",
+          "detail": "knee"
+        }
+      ],
+      "watchFor": "How the crowd and a short-handed team respond to the end of Green's 15 seasons there. Check that Durant is active before you stay up, since Houston played last night."
+    },
+    {
+      "score": 50,
+      "matchup": 24,
+      "watchability": 26,
+      "away": "NYK",
+      "awayRecord": "16-16",
+      "home": "UTA",
+      "homeRecord": "9-24",
+      "time": "9:00 PM",
+      "tv": "League Pass",
+      "blackout": false,
+      "started": false,
+      "why": [
+        "Utah won 127-114 in New York a week ago, so the Knicks have something to answer for.",
+        "New York is 1-4 in its last five and only .500 for the season."
+      ],
+      "players": [
+        {
+          "name": "Jalen Brunson",
+          "team": "NYK",
+          "no": "11",
+          "status": "Playing",
+          "detail": "25.7 points a game"
+        },
+        {
+          "name": "Karl-Anthony Towns",
+          "team": "NYK",
+          "no": "32",
+          "status": "Playing",
+          "detail": "21.2 points a game"
+        },
+        {
+          "name": "Miles McBride",
+          "team": "NYK",
+          "status": "Out",
+          "detail": "groin"
+        },
+        {
+          "name": "Keyonte George",
+          "team": "UTA",
+          "status": "Playing",
+          "detail": "20.3 points a game"
+        },
+        {
+          "name": "Lauri Markkanen",
+          "team": "UTA",
+          "no": "23",
+          "status": "Playing",
+          "detail": "18.5 points a game"
+        },
+        {
+          "name": "Darryn Peterson",
+          "team": "UTA",
+          "status": "Out",
+          "detail": "adductor"
+        }
+      ],
+      "watchFor": "Towns against a Utah front line that is missing Jusuf Nurkic and may be without Jaxson Hayes, who is questionable with a sore knee."
+    },
+    {
+      "score": 36,
+      "matchup": 16,
+      "watchability": 20,
+      "away": "WAS",
+      "awayRecord": "12-21",
+      "home": "TOR",
+      "homeRecord": "13-19",
+      "time": "7:30 PM",
+      "tv": "League Pass",
+      "blackout": false,
+      "started": false,
+      "why": [
+        "Washington starts over after trading Anthony Davis, and Toronto is missing Scottie Barnes and Kawhi Leonard. The Raptors are favored by 8.5, but the Wizards won the last two meetings."
+      ],
+      "players": [
+        {
+          "name": "Trae Young",
+          "team": "WAS",
+          "status": "Playing",
+          "detail": "9.1 assists a game"
+        },
+        {
+          "name": "Kyshawn George",
+          "team": "WAS",
+          "status": "Out",
+          "detail": "groin"
+        },
+        {
+          "name": "Scottie Barnes",
+          "team": "TOR",
+          "status": "Out",
+          "detail": "knee"
+        },
+        {
+          "name": "Kawhi Leonard",
+          "team": "TOR",
+          "status": "Out",
+          "detail": "knee surgery"
+        },
+        {
+          "name": "Immanuel Quickley",
+          "team": "TOR",
+          "status": "Questionable",
+          "detail": "finger"
+        }
+      ]
+    },
+    {
+      "score": 27,
+      "matchup": 14,
+      "watchability": 13,
+      "away": "NOP",
+      "awayRecord": "8-26",
+      "home": "DET",
+      "homeRecord": "19-13",
+      "time": "7:00 PM",
+      "tv": "League Pass",
+      "blackout": false,
+      "started": false,
+      "why": [
+        "New Orleans has lost eight straight, Detroit is favored by 9.5 and Cade Cunningham is out."
+      ],
+      "players": [
+        {
+          "name": "Cade Cunningham",
+          "team": "DET",
+          "status": "Out",
+          "detail": "knee"
+        },
+        {
+          "name": "Jalen Duren",
+          "team": "DET",
+          "status": "Questionable",
+          "detail": "hamstring"
+        },
+        {
+          "name": "Michael Porter Jr.",
+          "team": "NOP",
+          "status": "Questionable",
+          "detail": "illness"
+        },
+        {
+          "name": "Saddiq Bey",
+          "team": "NOP",
+          "status": "Out",
+          "detail": "illness"
+        }
+      ]
+    }
+  ],
+  "plan": [
+    {
+      "time": "8:00 PM",
+      "what": "Start with Celtics at Bulls."
+    },
+    {
+      "time": "9:00 PM",
+      "what": "Switch to 76ers at Suns. Stay with the Celtics a little longer if it is close."
+    },
+    {
+      "time": "Halftime",
+      "what": "Look in on Knicks at Jazz during the 76ers and Suns break."
+    },
+    {
+      "time": "After 76ers at Suns",
+      "what": "Finish with Rockets at Warriors, which starts at 10:00 PM, if it is still close."
+    }
+  ],
+  "injuryNote": "Statuses are from the league's 1:15 PM Eastern report, plus the 76ers' report as published at 3:02 PM and ESPN's injury list as read at about 4:30 PM. The Bulls, 76ers and Rockets had not filed in the 1:15 PM report, and no later league report could be found. The Bulls' statuses come from ESPN. Nothing from Houston's own report was seen, so check Kevin Durant and the other Rockets before tip. Still undecided: Jalen Duren, Immanuel Quickley, Michael Porter Jr. and Tari Eason. No spread was found for Knicks at Jazz. The TV listings come from game previews, because the usual national TV schedule could not be opened.",
+  "sources": [
+    {
+      "title": "NBA injury report, 1:15 PM (NBA)",
+      "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-30_01_15PM.pdf"
+    },
+    {
+      "title": "NBA injuries (ESPN)",
+      "url": "https://www.espn.com/nba/injuries"
+    },
+    {
+      "title": "76ers and Suns injury reports (PhillyVoice)",
+      "url": "https://www.phillyvoice.com/sixers-news-analysis-76ers-vs-suns-injury-report-jaylen-brown-update-joel-embiid-status-lebron-james/"
+    },
+    {
+      "title": "76ers at Suns (Covers)",
+      "url": "https://www.covers.com/nba/76ers-vs-suns-prediction-picks-dec-30-2026"
+    },
+    {
+      "title": "Rockets at Warriors (Respect My Region)",
+      "url": "https://respectmyregion.com/rockets-vs-warriors-preview-december-30-2026/"
+    },
+    {
+      "title": "Celtics at Bulls (Hoops Nightly)",
+      "url": "https://hoopsnightly.com/games/2026-12-30-bos-at-chi"
+    }
+  ]
+}
