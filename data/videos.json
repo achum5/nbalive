@@ -1,5 +1,6 @@
 {
  "recaps": {
+  "2026-12-29": "3i0dgNqLFV4",
   "2026-12-28": "eyDJzC4d5Y4",
   "2026-12-27": "m1cOZp_ecvI",
   "2026-12-26": "Rmol06OZu10",
@@ -19,6 +20,17 @@
   "2026-12-11": "OeoQIJn6bl8"
  },
  "chapters": {
+  "2026-12-29": {
+   "LACIND": 0,
+   "CHIATL": 242,
+   "MIADAL": 391,
+   "BKNPOR": 543,
+   "HOULAL": 673,
+   "SASMEM": 809,
+   "MILOKC": 932,
+   "ORLCHA": 1056,
+   "PHISAC": 1192
+  },
   "2026-12-28": {
    "GSWPHX": 0,
    "CLEBOS": 213,
@@ -182,6 +194,7 @@
   }
  },
  "plays": {
+  "2026-12-29": "BiXRazeZiW8",
   "2026-12-28": "c-0UOR10xh8",
   "2026-12-27": "VWOm_D_kt1A",
   "2026-12-26": "t7gK2ZXr5vw",
