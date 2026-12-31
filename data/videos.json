@@ -1,5 +1,6 @@
 {
  "recaps": {
+  "2026-12-30": "vaqYq6vmN9k",
   "2026-12-29": "3i0dgNqLFV4",
   "2026-12-28": "eyDJzC4d5Y4",
   "2026-12-27": "m1cOZp_ecvI",
@@ -20,6 +21,14 @@
   "2026-12-11": "OeoQIJn6bl8"
  },
  "chapters": {
+  "2026-12-30": {
+   "HOUGSW": 0,
+   "PHIPHX": 190,
+   "BOSCHI": 370,
+   "NYKUTA": 545,
+   "WASTOR": 752,
+   "NOPDET": 920
+  },
   "2026-12-29": {
    "LACIND": 0,
    "CHIATL": 242,
@@ -194,6 +203,7 @@
   }
  },
  "plays": {
+  "2026-12-30": "BRN-g34ZldY",
   "2026-12-29": "BiXRazeZiW8",
   "2026-12-28": "c-0UOR10xh8",
   "2026-12-27": "VWOm_D_kt1A",
@@ -214,6 +224,9 @@
   "2026-12-10": "UnpshVFq9UE"
  },
  "endings": {
+  "2026-12-30:PHXPHI": "Xbeg6tP2axU",
+  "2026-12-30:NYKUTA": "fiJuhfx9uNs",
+  "2026-12-30:HOUGSW": "AmZ8XDYtwIE",
   "2026-12-27:UTASAC": "JQiiSg4b0is",
   "2026-12-27:MINGSW": "dTPN7DBZKiA",
   "2026-12-26:PHXDAL": "8GIkqxmwhqw",
