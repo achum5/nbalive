@@ -1,0 +1,560 @@
+{
+  "date": "2026-12-31",
+  "headline": "Heat at Thunder is the one to watch",
+  "summary": "Giannis Antetokounmpo and a healthy Miami team visit Shai Gilgeous-Alexander in a game with a 2.5-point spread, and it is live on League Pass.",
+  "games": [
+    {
+      "score": 76,
+      "matchup": 37,
+      "watchability": 39,
+      "away": "MIA",
+      "awayRecord": "20-13",
+      "awayStar": {
+        "n": "Giannis Antetokounmpo"
+      },
+      "home": "OKC",
+      "homeRecord": "19-14",
+      "homeStar": {
+        "n": "Shai Gilgeous-Alexander",
+        "no": "2"
+      },
+      "time": "8:00 PM",
+      "tv": "League Pass",
+      "blackout": false,
+      "started": false,
+      "why": [
+        "Giannis Antetokounmpo against Shai Gilgeous-Alexander, with Oklahoma City favored by only 2.5.",
+        "The teams are heading in opposite directions. The Thunder have won four straight and eight of ten, and the Heat have lost four straight.",
+        "Miami won the first meeting 123-113 on November 22."
+      ],
+      "players": [
+        {
+          "name": "Giannis Antetokounmpo",
+          "team": "MIA",
+          "status": "Playing",
+          "detail": "26.7 points a game"
+        },
+        {
+          "name": "Bam Adebayo",
+          "team": "MIA",
+          "no": "13",
+          "status": "Playing",
+          "detail": "19.4 points a game"
+        },
+        {
+          "name": "Shai Gilgeous-Alexander",
+          "team": "OKC",
+          "no": "2",
+          "status": "Playing",
+          "detail": "31.0 points a game"
+        },
+        {
+          "name": "Jared McCain",
+          "team": "OKC",
+          "status": "Playing",
+          "detail": "16.4 points a game"
+        },
+        {
+          "name": "Chet Holmgren",
+          "team": "OKC",
+          "no": "7",
+          "status": "Out",
+          "detail": "knee"
+        },
+        {
+          "name": "Jalen Williams",
+          "team": "OKC",
+          "no": "8",
+          "status": "Out",
+          "detail": "ankle surgery"
+        }
+      ],
+      "watchFor": "How the Thunder handle Antetokounmpo and Adebayo inside without Holmgren. Miami has no one from its main roster on the injury report, so health is not an excuse tonight."
+    },
+    {
+      "score": 73,
+      "matchup": 38,
+      "watchability": 35,
+      "away": "DEN",
+      "awayRecord": "18-13",
+      "home": "MIN",
+      "homeRecord": "22-12",
+      "time": "4:00 PM",
+      "tv": "Prime Video",
+      "blackout": false,
+      "started": false,
+      "why": [
+        "A quick rematch. Minnesota won 113-101 in Denver on Monday.",
+        "Fourth against seventh in the West, and Denver is favored by only 2.5 on the road.",
+        "It loses some shine with Anthony Edwards out, and both benches are thin."
+      ],
+      "players": [
+        {
+          "name": "Nikola Jokic",
+          "team": "DEN",
+          "no": "15",
+          "status": "Playing",
+          "detail": "23.5 points a game"
+        },
+        {
+          "name": "Jamal Murray",
+          "team": "DEN",
+          "no": "27",
+          "status": "Playing",
+          "detail": "26.3 points a game"
+        },
+        {
+          "name": "LaMelo Ball",
+          "team": "MIN",
+          "status": "Playing",
+          "detail": "18.8 points a game"
+        },
+        {
+          "name": "Rudy Gobert",
+          "team": "MIN",
+          "no": "27",
+          "status": "Playing",
+          "detail": "has started every game"
+        },
+        {
+          "name": "Anthony Edwards",
+          "team": "MIN",
+          "no": "5",
+          "status": "Out",
+          "detail": "knee, aiming for mid to late January"
+        },
+        {
+          "name": "Rui Hachimura",
+          "team": "DEN",
+          "status": "Out",
+          "detail": "illness"
+        }
+      ],
+      "watchFor": "Jokic against Gobert, and whether Denver changes anything after Monday. LaMelo Ball and Jaden McDaniels have to carry the Minnesota offense without Edwards."
+    },
+    {
+      "score": 65,
+      "matchup": 33,
+      "watchability": 32,
+      "away": "NYK",
+      "awayRecord": "17-16",
+      "home": "PHX",
+      "homeRecord": "17-16",
+      "time": "9:00 PM",
+      "tv": "League Pass, NBA TV",
+      "blackout": false,
+      "started": false,
+      "why": [
+        "Two teams with the same record, and the Knicks are favored by only 2.5.",
+        "Jalen Brunson against Devin Booker, two guards scoring more than 25 a game.",
+        "Both teams played last night, so tired legs could hurt the quality."
+      ],
+      "players": [
+        {
+          "name": "Jalen Brunson",
+          "team": "NYK",
+          "no": "11",
+          "status": "Playing",
+          "detail": "expected to start, Knicks had not filed yet"
+        },
+        {
+          "name": "Karl-Anthony Towns",
+          "team": "NYK",
+          "no": "32",
+          "status": "Playing",
+          "detail": "expected to start, 21.2 points a game"
+        },
+        {
+          "name": "Devin Booker",
+          "team": "PHX",
+          "status": "Playing",
+          "detail": "expected to start, Suns had not filed yet"
+        },
+        {
+          "name": "Miles McBride",
+          "team": "NYK",
+          "status": "Out",
+          "detail": "groin, not on the trip"
+        },
+        {
+          "name": "Dillon Brooks",
+          "team": "PHX",
+          "status": "Out",
+          "detail": "knee, not expected back until next week"
+        },
+        {
+          "name": "Mark Williams",
+          "team": "PHX",
+          "status": "Out",
+          "detail": "shoulder surgery"
+        }
+      ],
+      "watchFor": "Whether anyone gets a late rest day. Phoenix is short on size without Mark Williams, which should suit Towns."
+    },
+    {
+      "score": 63,
+      "matchup": 27,
+      "watchability": 36,
+      "away": "SAS",
+      "awayRecord": "29-6",
+      "home": "CHA",
+      "homeRecord": "14-18",
+      "time": "1:00 PM",
+      "tv": "League Pass, NBA TV",
+      "blackout": false,
+      "started": false,
+      "why": [
+        "Both teams are 9-1 in their last ten. The Spurs have won six straight and the Hornets five.",
+        "Victor Wembanyama is averaging 31.7 points and is not on the injury report.",
+        "San Antonio is still favored by 8.5, and Charlotte is missing Coby White and Kon Knueppel."
+      ],
+      "players": [
+        {
+          "name": "Victor Wembanyama",
+          "team": "SAS",
+          "no": "1",
+          "status": "Playing",
+          "detail": "31.7 points a game"
+        },
+        {
+          "name": "Dylan Harper",
+          "team": "SAS",
+          "status": "Playing",
+          "detail": "18.8 points a game"
+        },
+        {
+          "name": "Brandon Miller",
+          "team": "CHA",
+          "no": "24",
+          "status": "Playing",
+          "detail": "19.9 points a game"
+        },
+        {
+          "name": "Naz Reid",
+          "team": "CHA",
+          "status": "Playing",
+          "detail": "17.8 points a game"
+        },
+        {
+          "name": "De'Aaron Fox",
+          "team": "SAS",
+          "no": "4",
+          "status": "Out",
+          "detail": "hamstring"
+        },
+        {
+          "name": "Kon Knueppel",
+          "team": "CHA",
+          "status": "Out",
+          "detail": "hamstring, back at practice"
+        }
+      ],
+      "watchFor": "Whether Charlotte's hot streak holds up against the league's best point differential. The Hornets score the fewest points a game in the league, so they need Miller to have a big day."
+    },
+    {
+      "score": 49,
+      "matchup": 16,
+      "watchability": 33,
+      "away": "LAL",
+      "awayRecord": "25-8",
+      "home": "NOP",
+      "homeRecord": "8-27",
+      "time": "8:00 PM",
+      "tv": "League Pass",
+      "blackout": false,
+      "started": false,
+      "why": [
+        "Luka Doncic leads a 25-8 team at 36.2 points a game and is not on the injury report.",
+        "It could be over early. The Lakers are favored by 12.5, and the Pelicans have lost nine straight and played last night.",
+        "The Lakers have already beaten New Orleans twice this month."
+      ],
+      "players": [
+        {
+          "name": "Luka Doncic",
+          "team": "LAL",
+          "no": "77",
+          "status": "Playing",
+          "detail": "36.2 points a game"
+        },
+        {
+          "name": "Austin Reaves",
+          "team": "LAL",
+          "no": "15",
+          "status": "Playing",
+          "detail": "25.4 points a game"
+        },
+        {
+          "name": "Cameron Carr",
+          "team": "LAL",
+          "status": "Probable",
+          "detail": "hip"
+        },
+        {
+          "name": "Zion Williamson",
+          "team": "NOP",
+          "no": "1",
+          "status": "Playing",
+          "detail": "expected to start, Pelicans had not filed yet"
+        }
+      ],
+      "watchFor": "Doncic's scoring for as long as he stays on the floor. The Pelicans lost the last two meetings by six and eight, so a slow Lakers start could keep it interesting."
+    },
+    {
+      "score": 48,
+      "matchup": 29,
+      "watchability": 19,
+      "away": "ORL",
+      "awayRecord": "17-15",
+      "home": "IND",
+      "homeRecord": "15-18",
+      "time": "3:00 PM",
+      "tv": "League Pass outside the Pacers' area",
+      "blackout": true,
+      "started": false,
+      "why": [
+        "Indiana is favored by only 2, and both teams are 6-4 in their last ten.",
+        "The stars are missing. Paolo Banchero, Franz Wagner and Tyrese Haliburton are all out."
+      ],
+      "players": [
+        {
+          "name": "Pascal Siakam",
+          "team": "IND",
+          "no": "43",
+          "status": "Playing",
+          "detail": "22.0 points a game"
+        },
+        {
+          "name": "Desmond Bane",
+          "team": "ORL",
+          "status": "Playing",
+          "detail": "not on the injury report"
+        },
+        {
+          "name": "Paolo Banchero",
+          "team": "ORL",
+          "no": "5",
+          "status": "Out",
+          "detail": "ankle"
+        },
+        {
+          "name": "Franz Wagner",
+          "team": "ORL",
+          "no": "22",
+          "status": "Out",
+          "detail": "ankle"
+        },
+        {
+          "name": "Tyrese Haliburton",
+          "team": "IND",
+          "no": "0",
+          "status": "Out",
+          "detail": "hamstring"
+        },
+        {
+          "name": "T.J. McConnell",
+          "team": "IND",
+          "status": "Questionable",
+          "detail": "hamstring management"
+        }
+      ],
+      "watchFor": "Siakam against Wendell Carter Jr. inside. Jalen Suggs needs one more three for 500 in his career."
+    },
+    {
+      "score": 33,
+      "matchup": 13,
+      "watchability": 20,
+      "away": "LAC",
+      "awayRecord": "6-26",
+      "home": "CLE",
+      "homeRecord": "15-18",
+      "time": "3:00 PM",
+      "tv": "League Pass",
+      "blackout": false,
+      "started": false,
+      "why": [
+        "Cleveland is favored by 11.5, and the Clippers have lost three straight and nine of ten."
+      ],
+      "players": [
+        {
+          "name": "Donovan Mitchell",
+          "team": "CLE",
+          "no": "45",
+          "status": "Playing",
+          "detail": "25.2 points a game"
+        },
+        {
+          "name": "James Harden",
+          "team": "CLE",
+          "no": "1",
+          "status": "Playing",
+          "detail": "19.7 points a game"
+        },
+        {
+          "name": "Darius Garland",
+          "team": "LAC",
+          "status": "Questionable",
+          "detail": "ankle, would be facing his old team"
+        },
+        {
+          "name": "Bradley Beal",
+          "team": "LAC",
+          "status": "Out",
+          "detail": "knee management"
+        }
+      ],
+      "watchFor": "Whether Garland plays in Cleveland. The Clippers' last two losses were by two points each."
+    },
+    {
+      "score": 32,
+      "matchup": 15,
+      "watchability": 17,
+      "away": "BKN",
+      "awayRecord": "",
+      "home": "SAC",
+      "homeRecord": "4-27",
+      "time": "6:00 PM",
+      "tv": "League Pass",
+      "blackout": false,
+      "started": false,
+      "why": [
+        "Brooklyn is favored by 5.5 on the road against a Kings team that has won four games all season."
+      ],
+      "players": [
+        {
+          "name": "Trey Murphy III",
+          "team": "BKN",
+          "status": "Playing",
+          "detail": "not on the injury report"
+        },
+        {
+          "name": "Domantas Sabonis",
+          "team": "SAC",
+          "status": "Playing",
+          "detail": "not on the injury report"
+        },
+        {
+          "name": "Zach LaVine",
+          "team": "SAC",
+          "status": "Playing",
+          "detail": "not on the injury report"
+        },
+        {
+          "name": "Keegan Murray",
+          "team": "SAC",
+          "status": "Questionable",
+          "detail": "ankle management"
+        },
+        {
+          "name": "De'Andre Hunter",
+          "team": "SAC",
+          "status": "Questionable",
+          "detail": "hip"
+        }
+      ]
+    },
+    {
+      "score": 30,
+      "matchup": 15,
+      "watchability": 15,
+      "away": "MIL",
+      "awayRecord": "5-29",
+      "home": "ATL",
+      "homeRecord": "19-13",
+      "time": "3:00 PM",
+      "tv": "League Pass",
+      "blackout": false,
+      "started": false,
+      "why": [
+        "Milwaukee has lost 11 straight, Atlanta is favored by 10.5, and both teams are missing several regulars."
+      ],
+      "players": [
+        {
+          "name": "CJ McCollum",
+          "team": "ATL",
+          "status": "Playing",
+          "detail": "not on the injury report"
+        },
+        {
+          "name": "Tyler Herro",
+          "team": "MIL",
+          "status": "Playing",
+          "detail": "not on the injury report"
+        },
+        {
+          "name": "Jalen Johnson",
+          "team": "ATL",
+          "no": "1",
+          "status": "Out",
+          "detail": "ankle"
+        },
+        {
+          "name": "Myles Turner",
+          "team": "MIL",
+          "status": "Out",
+          "detail": "knee"
+        },
+        {
+          "name": "Ryan Rollins",
+          "team": "MIL",
+          "status": "Out",
+          "detail": "back spasm"
+        },
+        {
+          "name": "Kyle Kuzma",
+          "team": "MIL",
+          "status": "Out",
+          "detail": "oblique"
+        }
+      ]
+    }
+  ],
+  "plan": [
+    {
+      "time": "1:00 PM",
+      "what": "Start with Spurs at Hornets if you are free. Leave if San Antonio pulls away."
+    },
+    {
+      "time": "4:00 PM",
+      "what": "Watch Nuggets at Timberwolves on Prime Video. It is not live on League Pass."
+    },
+    {
+      "time": "8:00 PM",
+      "what": "Heat at Thunder is the main event."
+    },
+    {
+      "time": "Halftime",
+      "what": "Check Doncic in Lakers at Pelicans during the Heat and Thunder break."
+    },
+    {
+      "time": "After Heat at Thunder",
+      "what": "Finish with Knicks at Suns, which starts at 9:00 PM."
+    }
+  ],
+  "injuryNote": "This is an early version, written before the 1:00 PM game and before the evening teams' injury reports were due. Statuses come from a TalkBasket roundup updated at 10:15 AM Eastern and ESPN's injury list as read at about 11:30 AM. The league's own report could not be opened. The Knicks, Suns and Pelicans had not filed. Players on those teams marked Playing are projected starters, not confirmed. Still undecided: Darius Garland, Keegan Murray, De'Andre Hunter and T.J. McConnell. Michael Porter Jr. and Saddiq Bey of the Pelicans have been ill and have no status for today yet. Spreads are from this morning. The Nets' current record could not be confirmed, so it is left blank.",
+  "sources": [
+    {
+      "title": "NBA injury report for December 31 (TalkBasket)",
+      "url": "https://www.talkbasket.net/237501-nba-injury-report-fox-knueppel-listed-on-thursday-december-31"
+    },
+    {
+      "title": "NBA injuries (ESPN)",
+      "url": "https://www.espn.com/nba/injuries"
+    },
+    {
+      "title": "NBA TV schedule (Sports Media Watch)",
+      "url": "https://www.sportsmediawatch.com/tv-schedules/nba-tv-schedule/"
+    },
+    {
+      "title": "Spreads for December 31 (CraftedNBA)",
+      "url": "https://craftednba.com/nba-picks/2026-12-31"
+    },
+    {
+      "title": "Heat at Thunder (Hoops Nightly)",
+      "url": "https://hoopsnightly.com/games/2026-12-31-mia-at-okc"
+    },
+    {
+      "title": "Nuggets at Timberwolves (Hoops Nightly)",
+      "url": "https://hoopsnightly.com/games/2026-12-31-den-at-min"
+    }
+  ]
+}
