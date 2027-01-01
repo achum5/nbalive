@@ -1,5 +1,6 @@
 {
  "recaps": {
+  "2026-12-31": "tVmwC-ORBSs",
   "2026-12-30": "vaqYq6vmN9k",
   "2026-12-29": "3i0dgNqLFV4",
   "2026-12-28": "eyDJzC4d5Y4",
@@ -21,6 +22,17 @@
   "2026-12-11": "OeoQIJn6bl8"
  },
  "chapters": {
+  "2026-12-31": {
+   "MIAOKC": 0,
+   "DENMIN": 153,
+   "LALNOP": 289,
+   "MILATL": 417,
+   "NYKPHX": 548,
+   "LACCLE": 672,
+   "SASCHA": 806,
+   "ORLIND": 960,
+   "BKNSAC": 1074
+  },
   "2026-12-30": {
    "HOUGSW": 0,
    "PHIPHX": 190,
@@ -203,6 +215,7 @@
   }
  },
  "plays": {
+  "2026-12-31": "3_8G9h-OK5A",
   "2026-12-30": "BRN-g34ZldY",
   "2026-12-29": "BiXRazeZiW8",
   "2026-12-28": "c-0UOR10xh8",
@@ -224,6 +237,7 @@
   "2026-12-10": "UnpshVFq9UE"
  },
  "endings": {
+  "2026-12-31:MIAOKC": "0y8dhmpFqX0",
   "2026-12-30:PHXPHI": "Xbeg6tP2axU",
   "2026-12-30:NYKUTA": "fiJuhfx9uNs",
   "2026-12-30:HOUGSW": "AmZ8XDYtwIE",
