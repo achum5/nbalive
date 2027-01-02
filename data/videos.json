@@ -1,5 +1,6 @@
 {
  "recaps": {
+  "2027-01-01": "VLoOXjgOePA",
   "2026-12-31": "tVmwC-ORBSs",
   "2026-12-30": "vaqYq6vmN9k",
   "2026-12-29": "3i0dgNqLFV4",
@@ -22,6 +23,14 @@
   "2026-12-11": "OeoQIJn6bl8"
  },
  "chapters": {
+  "2027-01-01": {
+   "PHIMIL": 0,
+   "LACTOR": 195,
+   "BOSUTA": 396,
+   "DALHOU": 588,
+   "ORLDET": 765,
+   "SASWAS": 946
+  },
   "2026-12-31": {
    "MIAOKC": 0,
    "DENMIN": 153,
@@ -215,6 +224,7 @@
   }
  },
  "plays": {
+  "2027-01-01": "z1h-OHoxeF8",
   "2026-12-31": "3_8G9h-OK5A",
   "2026-12-30": "BRN-g34ZldY",
   "2026-12-29": "BiXRazeZiW8",
